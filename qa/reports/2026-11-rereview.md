@@ -1,0 +1,586 @@
+# QA レビューレポート 2026-11-rereview
+
+- 実行日: 2026-11-29
+- レビュー対象: 7742 件（検証済みスキップ 7245 件）
+- 疑義: 566 件 / OK: 7186 件
+
+## ローマ字表記方式の分布（全行対象）
+
+- first_name_man_opti.csv: mixed=6 neutral=564 shortened=35 unknown=0 wapuro=97
+- first_name_man_org.csv: mixed=106 neutral=5793 shortened=209 unknown=0 wapuro=2400
+- first_name_woman_opti.csv: mixed=0 neutral=222 shortened=8 unknown=0 wapuro=11
+- first_name_woman_org.csv: mixed=0 neutral=3239 shortened=120 unknown=0 wapuro=178
+- last_name_org.csv: mixed=0 neutral=1804 shortened=0 unknown=0 wapuro=195
+
+## 承認方法
+
+疑義を承認するには下のチェックボックスを `[x]` にして /qa-apply を実行（または findings JSONL の status を直接編集）。
+
+## 疑義一覧
+
+- [ ] `first_name_man_org.csv:あがと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「彩」を「あ」と読む名乗りは確認できない（彩=あや・さい）。NDL・Wikidata に用例なし、JMnedict に収録なし → 提案: remove_kanji 彩加人
+- [ ] `first_name_man_org.csv:あきし:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「全」に「あき」の名乗りは確認できない（全=たけ・まさ・やす・はる等）。NDL・Wikidata に用例なし、JMnedict に収録なし → 提案: remove_kanji 全志
+- [ ] `first_name_man_org.csv:あきつぐ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「淳」に「あき」の名乗りは一般的でない（淳=あつ・きよ・すなお・まこと等）。NDL・Wikidata に用例なし、JMnedict に収録なし → 提案: remove_kanji 淳世
+- [ ] `first_name_man_org.csv:あきなり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「現」に「あき」の名乗りは確認できない（現=あり・み等）。NDL・Wikidata に用例なし、JMnedict に収録なし → 提案: remove_kanji 現成
+- [ ] `first_name_man_org.csv:あきはる:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「大」を「はる」と読む名乗りは一般的でない（大=ひろ・まさ・とも・もと等）。NDL・Wikidata に用例なし、JMnedict に収録なし → 提案: remove_kanji 明大
+- [ ] `first_name_man_org.csv:あきひで:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「央」に「ひで」、「嗣」に「あき」の名乗りは確認できない（央=ひさ・なか・ひろ、嗣=つぐ・さね）。いずれも NDL・Wikidata に用例なし、JMnedict に収録なし → 提案: remove_kanji 晃央、嗣豪
+- [ ] `first_name_man_org.csv:あきみつ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「泉」「盛」に「みつ」の名乗りは確認できない（泉=いずみ・みず・もと、盛=もり・しげ・たけ）。いずれも NDL・Wikidata に用例なし、JMnedict に収録なし → 提案: remove_kanji 昭泉、明盛
+- [ ] `first_name_man_org.csv:あさのぶ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「朝薫」の「薫」には一般的な名乗りに「のぶ」がなく、あさのぶとは読みにくい（玉城朝薫など「ちょうくん」の用例が知られる）。NDL・Wikidata に あさのぶ の用例なし → 提案: remove_kanji 朝薫
+- [ ] `first_name_man_org.csv:あつてる:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「享輝」の「享」は名乗りが たか・すすむ・ゆき 等で「あつ」とは通常読まない（淳・惇との混同の可能性）。NDL・Wikidata に用例なし → 提案: remove_kanji 享輝
+- [ ] `first_name_man_org.csv:あつと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「督人」の「督」は名乗りが ただ・すけ・まさ 等で「あつ」とは読まない（篤との混同の可能性）。NDL・Wikidata に用例なし → 提案: remove_kanji 督人
+- [ ] `first_name_man_org.csv:あつの:wrong_gender_file` **wrong_gender_file** (error/low): 「篤乃」は「乃」止めで女性名の印象が強く、JMnedict では女性名として収録あり。男性名ファイルへの配置に疑義 → 提案: none 
+- [ ] `first_name_man_org.csv:あとむ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「与夢」の「与」は あた・とも・よ 等で「あと」とは読めず、あとむ と読むのは無理がある。NDL・Wikidata に用例なし → 提案: remove_kanji 与夢
+- [ ] `first_name_man_org.csv:あやと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「史人」の「史」は名乗りが ふみ・ひと・ちか 等で「あや」は一般的でない（文との混同の可能性）。NDL・Wikidata に あやと の用例なし → 提案: remove_kanji 史人
+- [ ] `first_name_man_org.csv:あらし:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「荒矢」の「矢」は「や」で「し」とは読めず、あらし ではなく あらや と読む表記。NDL・Wikidata に用例なし → 提案: remove_kanji 荒矢
+- [ ] `first_name_man_org.csv:いちお:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「帆」は「ほ」、「水」は「み・な・ゆ」などの読みで、「お」とは読まない。一帆は「いちほ」、壱水は「いちみ」などの読みが自然で、外部ソースにも「いちお」での収録がない → 提案: remove_kanji 一帆、壱水
+- [ ] `first_name_man_org.csv:いっこく:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「鴻」の音は「こう」で「こく」とは読まない。一鴻は「いっこう」が自然（同じ表記は「いつこう」の行に逸鴻として類例あり）。外部ソースに「いっこく」での収録なし → 提案: remove_kanji 一鴻
+- [ ] `first_name_man_org.csv:えつなり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「暢」の名乗りは のぶ・まさ・みつ・なが・とおる 等で「なり」とは読まない。越暢を えつなり と読む根拠が見当たらない（NDL・Wikidata に収録なし） → 提案: remove_row 
+- [ ] `first_name_man_org.csv:おおし:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「央」「欧」の音は おう で、おお とは読まない。央士・欧志 は おうし であり読み おおし は誤り（央士 は おうし の行に既に収録あり） → 提案: remove_row 
+- [ ] `first_name_man_org.csv:おおじ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「央」の音は おう で、おお とは読まない。央士・央児 は おうじ と読むべきで、読み おおじ は誤り → 提案: remove_row 
+- [ ] `first_name_man_org.csv:おおすけ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「央」「欧」の音は おう で、おお とは読まない。央輔・欧介 は おうすけ であり おおすけ の表記として不適。大介 は おおすけ で妥当 → 提案: remove_kanji 央輔、欧介
+- [ ] `first_name_man_org.csv:おすろ:not_a_name` **not_a_name** (error/low): 欧州路 は地名オスロの当て字的表記と見られ、「欧」を お と読むのも不自然。NDL・Wikidata に収録なし。人名として疑わしい → 提案: remove_row 
+- [ ] `first_name_man_org.csv:おと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「央」の音は おう で お 単独とは読まない。央渡 は おうと と読むのが自然で、おと の表記として疑わしい（NDL・Wikidata に収録なし） → 提案: remove_row 
+- [ ] `first_name_man_org.csv:かざと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 楓士: 楓は「かえで・ふう」で「かざ」とは読まない（「かざ」は風）。NDL・Wikidata に用例なし。 → 提案: remove_kanji 楓士
+- [ ] `first_name_man_org.csv:かずあき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 一焼: 焼に「あき」の読みはなく、字形の似た一暁/一曉の誤記と見られる。一弁: 弁の名乗りに「あき」はない。和朋: 朋は「とも」で「あき」とは読まない（かずともの行に同表記あり）。一翔・敬晃・航陽・和昇: 翔の「あき」、敬・航の「かず」、昇の「あき」はいずれも一般的な名乗りになく、NDL・Wikidata に用例なし（確度は低め）。 → 提案: remove_kanji 一焼、一弁、和朋、一翔、敬晃、航陽、和昇
+- [ ] `first_name_man_org.csv:かずうち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 一宇: 宇は「う・いえ・たか」で「うち」とは読まない。一宇はかずいえ・かずひろの行に既に収録されており、「かずうち」は誤読。NDL・Wikidata に用例なし。 → 提案: remove_row 
+- [ ] `first_name_man_org.csv:かずとも:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 一衡: 衡は「ひら・ひろ・ちか・ひで」で「とも」の名乗りは一般的でない。一真: 真に「とも」の読みはない。どちらも NDL・Wikidata に用例なし。 → 提案: remove_kanji 一衡、一真
+- [ ] `first_name_man_org.csv:かずなお:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 上直: 上に「かず」の読み・名乗りはない（かみ・たか・ひさ等）。NDL・Wikidata に用例なし。 → 提案: remove_kanji 上直
+- [ ] `first_name_man_org.csv:かずなり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 和貴: 貴は「たか・あつ・よし」で「なり」とは読まない。和順: 順の名乗りに「なり」は一般的でない（のぶ・のり・より等）。どちらも NDL・Wikidata に用例なし。 → 提案: remove_kanji 和貴、和順
+- [ ] `first_name_man_org.csv:かずひお:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 和広を「かずひお」とは読まない。「かずひろ」の誤記で、和広はかずひろの行に既に収録済み。 → 提案: remove_row 
+- [ ] `first_name_man_org.csv:かずひち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 和七「かずひち」: 七の「ひち」は「しち」の訛りで、「かずしち」の誤記の可能性がある。NDL・Wikidata に用例なし。訛りの表記として実在する可能性もあり直し方を決められない。 → 提案: none 
+- [ ] `first_name_man_org.csv:かずびろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 和広を「かずびろ」とは読まない。「かずひろ」の誤記で、和広はかずひろの行に既に収録済み。 → 提案: remove_row 
+- [ ] `first_name_man_org.csv:かずふこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 和彦を「かずふこ」とは読まない。「かずひこ」の誤記で、和彦はかずひこの行に既に収録済み。 → 提案: remove_row 
+- [ ] `first_name_man_org.csv:かずま:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 亮寿馬: 亮に「か」の読みはなく、3 字で「かずま」と読めない。和篤: 篤は「あつ・しげ・とく」で「ま」とは読まない。一誠・和誠・和慎: 誠・慎を「ま」と読む名乗りは一般的でない（確度は低め）。いずれも NDL・Wikidata に用例なし。 → 提案: remove_kanji 亮寿馬、和篤、一誠、和誠、和慎
+- [ ] `first_name_man_org.csv:かずみち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 右京: 「うきょう」と読む名（官職名由来）で、右に「かず」、京に「みち」の読みはない。NDL・Wikidata に用例なし。 → 提案: remove_kanji 右京
+- [ ] `first_name_man_org.csv:かせい:not_a_name` **not_a_name** (error/medium): 可靖・嘉誠・夏静・家成・華倩・華菁 は中国人名を音読みしたものとみられ、日本人の男性名として「かせい」と名付ける用例が乏しい（倩・静・菁は中国では女性名に多い）。NDL・Wikidata にも該当なし。夏生・佳静（NDL 1 件）は残す → 提案: remove_kanji 可靖、嘉誠、夏静、家成、華倩、華菁
+- [ ] `first_name_man_org.csv:かせん:not_a_name` **not_a_name** (error/low): 佳萱 は中国人名（萱 は中国の女性名に多い字）の音読みとみられ、日本人男性名「かせん」としての用例が見当たらない。NDL・Wikidata に該当なし → 提案: remove_row 
+- [ ] `first_name_man_org.csv:かせつ:not_a_name` **not_a_name** (error/low): 嘉捷 は中国人名の音読みとみられ、日本人名としての用例が見当たらない（NDL・Wikidata に該当なし）。華雪 は NDL 3 件あり残す → 提案: remove_kanji 嘉捷
+- [ ] `first_name_man_org.csv:かずや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 和夫 は「かずお」、和生 は「かずお／かずき」等の表記で、夫・生 に「や」の読みはない。「かずや」とは読めない → 提案: remove_kanji 和生、和夫
+- [ ] `first_name_man_org.csv:かつひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 裕弘 の 裕 に「かつ」の名乗りはなく（ひろひろ・やすひろ等）、旦広 の 旦 も「かつ」とは読まない（且 との混同の可能性）。NDL・Wikidata に該当なし → 提案: remove_kanji 旦広、裕弘
+- [ ] `first_name_man_org.csv:かつひさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 旦寿 の 旦 は「あき・ただ・あさ」等で「かつ」とは読まない（且 との混同の可能性）。NDL・Wikidata に該当なし → 提案: remove_kanji 旦寿
+- [ ] `first_name_man_org.csv:かつし:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 鹿連士 は 鹿(か)・連(れん/つら)・士(し) で「かつし」とは自然に読めない。NDL・Wikidata に該当なし → 提案: remove_kanji 鹿連士
+- [ ] `first_name_man_org.csv:かつひこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 恒彦 の 恒 は「つね・ひさ・ちか」等で「かつ」の名乗りはない。「つねひこ」の表記とみられる。NDL・Wikidata に該当なし → 提案: remove_kanji 恒彦
+- [ ] `first_name_man_org.csv:かやと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 香人 は 香(か)+人(と) で「かと」にしかならず「や」に当たる字がない。香 に「かや」の読みはない。NDL・Wikidata に 香人|かやと の収録なし → 提案: remove_kanji 香人
+- [ ] `first_name_man_org.csv:きちろう:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 喜一郎 は き+いち+ろう で「きいちろう」と読む（NDL 182 件・Wikidata 1 件は きいちろう）。「きちろう」の用例は NDL・Wikidata になし → 提案: remove_kanji 喜一郎
+- [ ] `first_name_man_org.csv:かやお:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 茅野夫 は 茅(かや)+野(の)+夫(お) で「かやのお」となり、「かやお」と読むには 茅 を「か」と読む必要がある。NDL・Wikidata に収録なし → 提案: remove_kanji 茅野夫
+- [ ] `first_name_man_org.csv:かやき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 茅矢樹 は 茅(かや)+矢(や)+樹(き) で「かややき」となり、「かやき」と読むには 茅 を「か」と読む必要がある。NDL・Wikidata に収録なし → 提案: remove_row 
+- [ ] `first_name_man_org.csv:きみと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「徳」を「と」と読む名乗りは一般的でなく、王徳=きみと は読みとして無理がある。外部ソースに収録なし → 提案: remove_kanji 王徳
+- [ ] `first_name_man_org.csv:きみな:wrong_gender_file` **wrong_gender_file** (error/low): 公菜（きみな）は「菜」止めで女性名的。JMnedict では女性名として収録あり。男性名ファイルの配置は疑わしい → 提案: move_to_file first_name_woman_org.csv
+- [ ] `first_name_man_org.csv:きみのり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「匡」を「きみ」と読む名乗りは一般的でない（ただ・まさ・きょう）。外部ソースに収録なし → 提案: remove_kanji 匡徳
+- [ ] `first_name_man_org.csv:きみひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「祥」に「ひろ」の名乗りは一般的でない（よし・さち・やす等）。外部ソースに収録なし → 提案: remove_kanji 公祥
+- [ ] `first_name_man_org.csv:きみもつ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 公望は通常「きんもち／きみもち」（NDL に きんもち 2 件）。「望」を「もつ」と読むのは不自然で、読み「きみもつ」も外部ソースに収録なし → 提案: remove_row 
+- [ ] `first_name_man_org.csv:きゆういち:romaji_reading_mismatch` **romaji_reading_mismatch** (error/medium): 久市は「きゅういち」（NDL 3 件）。「きゆういち」は拗音の小書き「ゅ」が大書きになった誤り。読みを直す場合ローマ字も kyuichi への修正が必要 → 提案: fix_reading きゅういち
+- [ ] `first_name_man_org.csv:きよういち:romaji_reading_mismatch` **romaji_reading_mismatch** (error/medium): 恭一は「きょういち」（NDL 145 件）。「きよういち」は拗音の小書き「ょ」が大書きになった誤り。読みを直す場合ローマ字も kyouichi への修正が必要 → 提案: fix_reading きょういち
+- [ ] `first_name_man_org.csv:きょうた:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「茎」は通常「けい／くき」で「きょう」と読むのは一般的でなく、人名用としても不自然。外部ソースに収録なし → 提案: remove_kanji 茎太
+- [ ] `first_name_man_org.csv:きよかず:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「毅」に「きよ」の名乗りは一般的でない（たけ・つよし・き等）。外部ソースに収録なし → 提案: remove_kanji 毅一
+- [ ] `first_name_man_org.csv:きよつぐ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「司」に「つぐ」の名乗りは一般的でない（つかさ・もり・じ等）。外部ソースに収録なし → 提案: remove_kanji 清司
+- [ ] `first_name_man_org.csv:きよひと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「麗」に「きよ」の名乗りは一般的でない（れい・うらら・よし等）。外部ソースに収録なし → 提案: remove_kanji 麗仁
+- [ ] `first_name_man_org.csv:きよふみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 輝吉文は「き・よし・ふみ」となり「きよふみ」に合わない（吉を「よ」と切る読みは不自然）。外部ソースに収録なし → 提案: remove_kanji 輝吉文
+- [ ] `first_name_man_org.csv:きよみち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「祐」に「みち」の名乗りは一般的でない（すけ・ゆう・さち等）。外部ソースに収録なし → 提案: remove_kanji 清祐
+- [ ] `first_name_man_org.csv:きみかづ:romaji_reading_mismatch` **romaji_reading_mismatch** (error/low): 読み「きみかづ」は歴史的仮名遣いの「づ」で、現代表記では「きみかず」（ローマ字 kimikazu とも対応）。外部ソースに「きみかづ」の収録なし。きみかず 行との重複の可能性があり直し方は要判断 → 提案: none 
+- [ ] `first_name_man_org.csv:ぐらん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 久蘭を語頭から「ぐらん」と読む根拠が乏しい（久はク・キュウで、語頭の濁音化は通常起きない）。「くらん」の誤記の可能性があるが確証なし → 提案: none 
+- [ ] `first_name_man_org.csv:けいえ:not_a_name` **not_a_name** (error/medium): 「けいえ」は「けいえい」の末尾欠落と見られる。同じ表記 恵瑛 が けいえい 行に既にあり、瑛を「え」と読む用法も一般的でない → 提案: remove_row 
+- [ ] `first_name_man_org.csv:けいじゅ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 桂崇: 崇の読みはスウ・シュウ・たか等で「じゅ」とは読めない → 提案: remove_kanji 桂崇
+- [ ] `first_name_man_org.csv:けんいちろ:not_a_name` **not_a_name** (error/high): 「けんいちろ」は「けんいちろう」の末尾欠落（スクレイピング残骸）。表記 健一郎 は けんいちろう 行に既にある → 提案: remove_row 
+- [ ] `first_name_man_org.csv:げん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 陳: 音はチン・ジン、名乗りも のぶ・つら・ひさ 等で「げん」とは読めない → 提案: remove_kanji 陳
+- [ ] `first_name_man_org.csv:こぅいち:not_a_name` **not_a_name** (error/high): 読みに小書きの「ぅ」が混入した残骸（正しくは こういち）。表記 公一 は こういち 行に既にある → 提案: remove_row 
+- [ ] `first_name_man_org.csv:さだはる:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「仁」の名乗りに「はる」は一般的でなく、貞仁は「さだひと」と読むのが通例（NDL に さだひと で 1 件、さだはる での収録なし）。読み誤りの可能性。 → 提案: remove_kanji 貞仁
+- [ ] `first_name_man_org.csv:さだゆき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「完政」の「政」を「ゆき」と読む名乗りは一般的でなく、NDL・Wikidata に用例なし。 → 提案: remove_kanji 完政
+- [ ] `first_name_man_org.csv:さとふみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「吏良」の「良」を「ふみ」と読むのは無理がある。NDL では「吏良」は「りら」の用例のみで「さとふみ」はなし。 → 提案: remove_kanji 吏良
+- [ ] `first_name_man_org.csv:さとむ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「智十夢」は字数・読みから「さととむ」等になり「さとむ」とは対応しにくい。NDL・Wikidata に用例なし。 → 提案: remove_kanji 智十夢
+- [ ] `first_name_man_org.csv:しげおみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「方臣」の「方」を「しげ」と読む名乗りは一般的でない。NDL では「方臣」は「まさおみ」の用例のみ。 → 提案: remove_kanji 方臣
+- [ ] `first_name_man_org.csv:しずと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「静史」の「史」を「と」と読むのは一般的でない。NDL では「静史」は「せいし」の用例のみ。 → 提案: remove_kanji 静史
+- [ ] `first_name_man_org.csv:しゆうじ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 修二・秀司はいずれも「しゅうじ」と読む。「しゆうじ」は拗音の小書き「ゅ」を大書きした旧表記・転記ゆれで、読みとして誤り。 → 提案: fix_reading しゅうじ
+- [ ] `first_name_man_org.csv:しゆんいち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 俊一は「しゅんいち」と読む。「しゆんいち」は拗音「ゅ」を大書きした転記ゆれで、読みとして誤り。 → 提案: fix_reading しゅんいち
+- [ ] `first_name_man_org.csv:じよん:not_a_name` **not_a_name** (error/medium): 志永・芝然・芝涓・智永・智詠・智妍・智暎はいずれも韓国人名（지연・지영 など）を朝鮮語音で読んだもので、「じよん」は日本語の読みとして成立しない。外国人名の混入。智妍・智暎などは女性名でもある。 → 提案: remove_row 
+- [ ] `first_name_man_org.csv:じんそう:not_a_name` **not_a_name** (error/low): 仁宗は中国・朝鮮の皇帝・国王の廟号として知られ、日本人の名としての「じんそう」は用例が乏しい。廟号・僧名の混入の可能性。 → 提案: none 
+- [ ] `first_name_man_org.csv:すぐや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 健 の名乗りは たけ・たける・けん・つよし・まさる・やす 等で「すぐや」とは読めない（「すこやか」の誤りか）。外部ソースにも健|すぐや の収録なし → 提案: remove_row 
+- [ ] `first_name_man_org.csv:すすふみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 普 の読み・名乗りは ふ・ひろ・ゆき・かた 等で「すす」とは読めない（ひろふみ等の誤記か）。外部ソースにも収録なし → 提案: remove_row 
+- [ ] `first_name_man_org.csv:すのう:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 主能 を「すのう」と読むのは 主=す の当て字的読みで裏付けがなく、外部ソースにも収録なし。英語 snow の当て字の可能性はあるが判断できない → 提案: none 
+- [ ] `first_name_man_org.csv:そうせき:not_a_name` **not_a_name** (error/low): 漱石 は夏目漱石の号（雅号）として知られる表記で、本名としての用例は乏しい → 提案: remove_kanji 漱石
+- [ ] `first_name_man_org.csv:たかあき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 兼（かね・とも）、任（とう・ただ・たね）、正（まさ・ただ）、昇（のぼる・のり）、生（いく・なり）、豪（たけ・ひで）は「たか」と読めず、暢（のぶ・なが・みつ）、視（み・のり）、将（まさ・すすむ）、昴（すばる・こう）は「あき」と読めない。いずれも外部ソースに たかあき での収録なし → 提案: remove_kanji 兼曜、任昭、正朗、昇明、生明、豪昭、高暢、考視、貴将、孝昴
+- [ ] `first_name_man_org.csv:たかなお:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 和修: 「和」に「たか」の名乗りは一般的でなく、かずのぶ等の読みが通常。たかなおとは読みにくい → 提案: remove_kanji 和修
+- [ ] `first_name_man_org.csv:たかなり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 巨也: 「巨」の名乗りは お・なお・まさ・み などで「たか」は一般的でない → 提案: remove_kanji 巨也
+- [ ] `first_name_man_org.csv:たかひで:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 陽紀: 「紀」に「ひで」の読みは一般的でない（はるき・あきとし等が通常） → 提案: remove_kanji 陽紀
+- [ ] `first_name_man_org.csv:たかひと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 有希: ゆき・ゆうきと読む女性名でたかひととは読めない。貴大: たかひろの表記。栄仁: 「栄」に「たか」の名乗りは一般的でない（よしひと等）。一仁: 「一」に「たか」の名乗りなし（かずひと）。奉仁: 「奉」に「たか」の名乗りなし。崇: 1字でたかひととは読みにくい → 提案: remove_kanji 有希、貴大、栄仁、一仁、奉仁、崇
+- [ ] `first_name_man_org.csv:たかむ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 宇: 「宇」の名乗りは たか・たかし で、1字で「たかむ」と読む根拠が乏しい → 提案: remove_row 
+- [ ] `first_name_man_org.csv:たかゆき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 祟之: 「祟（たたる）」は「崇」の誤記（崇之は同じ行に既出）。隼斗・孝虎・貴輝・隆貴・高主・孝嘉: 後字にゆきの読みがない（隼斗=はやと等）。一如・央征・央之・季之・巨之・健幸・容幸・功之・攻侑・貢行・貢之・就之・将之・普之・生幸・生行: 前字に「たか」の名乗りが一般的でない。崇友記: 友記をゆきと読むのは無理がある。貴升: 「升」にゆきの読みなし → 提案: remove_kanji 祟之、隼斗、孝虎、貴輝、隆貴、高主、孝嘉、一如、央征、央之、季之、巨之、健幸、容幸、功之、攻侑、貢行、貢之、就之、将之、普之、生幸、生行、崇友記、貴升
+- [ ] `first_name_man_org.csv:たくや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 匠称: 「称」にやの読みなし。卓治: たくじ（NDL 37件）の表記で「治」はやと読めない。拓育・拓郁: 「育」「郁」にやの読みがなく、たくいく等の表記 → 提案: remove_kanji 匠称、卓治、拓育、拓郁
+- [ ] `first_name_man_org.csv:たけいし:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 健一 は けんいち／たけいち の表記で「一」を「いし」とは読めない。読み「たけいし」は誤り（たけいち は別行に既存） → 提案: remove_row 
+- [ ] `first_name_man_org.csv:たけと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 健太: けんた（NDL 190件）の表記で「太」をとと読めない → 提案: remove_kanji 健太
+- [ ] `first_name_man_org.csv:たけなり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 剛己: 「己」になりの名乗りは一般的でない → 提案: remove_kanji 剛己
+- [ ] `first_name_man_org.csv:たけのぶ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 生昇: 「生」にたけ、「昇」にのぶの名乗りがいずれも一般的でない → 提案: remove_kanji 生昇
+- [ ] `first_name_man_org.csv:たけひと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 武寛: 「寛」にひとの読みは一般的でない（たけひろ等の表記） → 提案: remove_kanji 武寛
+- [ ] `first_name_man_org.csv:たけや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 壮陽: 「陽」をやと読む根拠が乏しい → 提案: remove_kanji 壮陽
+- [ ] `first_name_man_org.csv:ただしげ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 忠誉: 「誉」にしげの名乗りは一般的でない → 提案: remove_kanji 忠誉
+- [ ] `first_name_man_org.csv:ただすけ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 忠臣: ただおみ（NDL 23件）の表記で「臣」はすけと読めない。匡家: 「家」にすけの読みなし。一修: 「修」にすけの読みなし → 提案: remove_kanji 忠臣、匡家、一修
+- [ ] `first_name_man_org.csv:ただちか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「視」「哉」に「ちか」の名乗りは一般的でなく、忠視・忠哉・禎哉は「ただちか」と読みにくい。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 忠視、忠哉、禎哉
+- [ ] `first_name_man_org.csv:ただとし:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「豪」に「とし」の名乗りは一般的でなく、宰豪を「ただとし」と読む根拠が乏しい。外部ソースに収録なし → 提案: remove_kanji 宰豪
+- [ ] `first_name_man_org.csv:ただのぶ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「史」に「のぶ」の名乗りは一般的でなく、忠史は通常「ただし」「ただふみ」。外部ソースに収録なし → 提案: remove_kanji 忠史
+- [ ] `first_name_man_org.csv:ただひさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「桐」に「ひさ」の読みは確認できず、禎桐を「ただひさ」と読めない。外部ソースに収録なし → 提案: remove_kanji 禎桐
+- [ ] `first_name_man_org.csv:ただひで:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「寿」に「ひで」の名乗りは一般的でなく、匡寿は「ただひさ」「ただとし」の表記。外部ソースに収録なし → 提案: remove_kanji 匡寿
+- [ ] `first_name_man_org.csv:ただゆき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「嘉」「功」に「ただ」の名乗りは一般的でなく、嘉志・功幸を「ただゆき」と読む根拠が乏しい。外部ソースに収録なし → 提案: remove_kanji 嘉志、功幸
+- [ ] `first_name_man_org.csv:たつと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「尊」は「たか」「たける」と読み「たつ」の読みは一般的でない。尊人を「たつと」と読む根拠が乏しい。外部ソースに収録なし → 提案: remove_kanji 尊人
+- [ ] `first_name_man_org.csv:たまあき:romaji_reading_mismatch` **romaji_reading_mismatch** (error/high): 読み「たまあき」に対しローマ字が「tamaki」で「a」が1つ欠けている。正しくは tamaaki → 提案: fix_romaji tamaaki
+- [ ] `first_name_man_org.csv:だいじ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「大寿」の寿は じゅ／ひさ／す 等で じ とは読まず、「大樹」の樹も じゅ で じ とは読まない（だいじゅ の誤り）。外部ソースにも だいじ での用例なし → 提案: remove_kanji 大寿、大樹
+- [ ] `first_name_man_org.csv:だいずけ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 読み だいずけ は だいすけ の誤記と思われる。大介・大輔はいずれも だいすけ 行に収録済みで、だいずけ は外部ソースにも用例なし → 提案: remove_row 
+- [ ] `first_name_man_org.csv:だいほ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 朋 は ほう／とも で、ほ と短く読む根拠が乏しい（大朋 だいほ の用例は外部ソースになし） → 提案: remove_row 
+- [ ] `first_name_man_org.csv:ちかひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 充 を ちか と読む名乗りは一般的でなく、充宏 ちかひろ の用例も外部ソースになし → 提案: remove_kanji 充宏
+- [ ] `first_name_man_org.csv:ちかや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 智 を ちか と読む名乗りは一般的でなく、智也 ちかや の用例も外部ソースになし（ともや の誤りの可能性） → 提案: remove_kanji 智也
+- [ ] `first_name_man_org.csv:つくる:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 耕 の名乗りは たがやす／おさむ／つとむ 等で、つくる と読む根拠が乏しい → 提案: remove_kanji 耕
+- [ ] `first_name_man_org.csv:つぐのり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 継顕 の 顕 は あき／たか／てる 等で のり と読む根拠が乏しい → 提案: remove_kanji 継顕
+- [ ] `first_name_man_org.csv:つぐひと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 司 は つかさ／もり／もと 等で つぐ と読む根拠が乏しい → 提案: remove_kanji 司仁
+- [ ] `first_name_man_org.csv:つぐまさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 統 の名乗りは つな／むね／のり 等で つぐ と読む根拠が乏しい → 提案: remove_kanji 統正
+- [ ] `first_name_man_org.csv:つぐる:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 詔尊 は2字で つぐる となり、尊 を る と読む根拠がない → 提案: remove_kanji 詔尊
+- [ ] `first_name_man_org.csv:てつくに:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「有」に「くに」の名乗りは見当たらない。「徹邦」等の誤記の可能性。外部索引にも収録なし → 提案: remove_kanji 徹有
+- [ ] `first_name_man_org.csv:てつひで:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「央」は「ひさ・なか・てる・ちか」等と読むが「ひで」の名乗りは一般的でない（「英」との混同の可能性）。外部索引にも収録なし → 提案: remove_kanji 哲央
+- [ ] `first_name_man_org.csv:てるき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「陽」の名乗りは「あき・はる・ひ・きよ」等で「てる」は一般的でない。外部索引にも収録なし → 提案: remove_kanji 陽輝
+- [ ] `first_name_man_org.csv:てるたか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「圭」（か・きよ・よし・たま）、「星」（とし・ほし）に「たか」の名乗りは見当たらない。外部索引にも収録なし → 提案: remove_kanji 輝圭、照星
+- [ ] `first_name_man_org.csv:てるのぶ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「慶」の名乗りは「よし・のり・ちか・みち・やす」等で「のぶ」は一般的でない。外部索引にも収録なし → 提案: remove_kanji 輝慶
+- [ ] `first_name_man_org.csv:てるうみ:romaji_reading_mismatch` **romaji_reading_mismatch** (error/medium): 読み「てるうみ」（輝＋海）に対しローマ字が terumi で「う」が欠落している。「るう」は長音ではなく「てる」＋「うみ」の境界なので teruumi が正しい。NDL に「輝海／てるうみ」1 件 → 提案: fix_romaji teruumi
+- [ ] `first_name_man_org.csv:でつや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 「でつや」は「てつや」の誤記。哲也は「てつや」と読み、でつやとは読まない。哲也は既に「てつや」行に収録あり → 提案: remove_row 
+- [ ] `first_name_man_org.csv:とうり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 透悟の「悟」は「ご／さとる」で「り」とは読めない。透悟は「とうご」等の表記で、「とうり」の表記として不適 → 提案: remove_row 
+- [ ] `first_name_man_org.csv:とうる:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 亨は「とおる」と読む。「とうる」は「とおる」の仮名誤記と考えられ、亨は既に「とおる」行に収録あり → 提案: remove_row 
+- [ ] `first_name_man_org.csv:とおる:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 耐（たえ・つよし）、予（よ・やす・まさ）はいずれも「とおる」の名乗りとして一般的でなく、NDL・Wikidata・JMnedict にも収録なし → 提案: remove_kanji 耐、予
+- [ ] `first_name_man_org.csv:ときひら:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 聡祥の「祥」は「しょう・よし・さき・ただ」等で「ひら」とは読めない。聡祥は「としただ」行にもあり、誤配置と考えられる → 提案: remove_row 
+- [ ] `first_name_man_org.csv:ときや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 克己は「かつみ／かつき」と読み、「ときや」とは読めない（克・己のいずれも「とき」「や」の読みを持たない） → 提案: remove_kanji 克己
+- [ ] `first_name_man_org.csv:とくはる:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 徳冶の「冶」は「や」で「はる」とは読まない。「徳治」の誤記と考えられる（徳治は同じ行に収録済み） → 提案: remove_kanji 徳冶
+- [ ] `first_name_man_org.csv:とくひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 得祐の「祐」は「すけ・ゆう・さち・まさ」等で「ひろ」の読みは一般的でない。外部ソースにも収録なし → 提案: remove_kanji 得祐
+- [ ] `first_name_man_org.csv:としおき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 利典の「典」は「のり・すけ・ふみ」等で「おき」とは読まない。「としのり」の表記の誤配置と考えられる → 提案: remove_kanji 利典
+- [ ] `first_name_man_org.csv:としかづ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「としかづ」は「としかず」の仮名誤記。寿一・俊一・俊和・稔和・利一はすべて「としかず」行に収録済み → 提案: remove_row 
+- [ ] `first_name_man_org.csv:としくに:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 敏之の「之」は「ゆき・の・これ」で「くに」とは読まない（としゆき の表記）。敏有の「有」も「あり・なお・とも」等で「くに」の読みはない。外部ソースに収録なし → 提案: remove_kanji 敏之、敏有
+- [ ] `first_name_man_org.csv:としひで:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 慶一は「けいいち」が通常の読みで（けいいち行に収録あり）、「慶」を「とし」と読む名乗りは一般的でない。外部ソースにも収録なし → 提案: remove_kanji 慶一
+- [ ] `first_name_man_org.csv:とみやす:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 徳泰の「徳」は「とく・のり・やす・なり」等で「とみ」の読みは一般的でない。外部ソースにも収録なし → 提案: remove_kanji 徳泰
+- [ ] `first_name_man_org.csv:ともがず:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「和」を「がず」と連濁させて読む名は通例なく、「ともかず（朝和）」の誤記と見られる（NDL に「朝和/ともかず」4 件あり、「ともがず」はなし） → 提案: fix_reading ともかず
+- [ ] `first_name_man_org.csv:ともしげ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「智哉」の「哉」に「しげ」の名乗りはなく、「ともや」の表記と見られる → 提案: remove_kanji 智哉
+- [ ] `first_name_man_org.csv:ともたか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「生」「臣」「容」に「たか」の名乗りは見当たらない（知生・朋生・智臣・智容）。外部ソースにも収録なし → 提案: remove_kanji 知生、朋生、智臣、智容
+- [ ] `first_name_man_org.csv:ともなり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「響」「樹」に「なり」と読む名乗りは一般的でない（友響・知樹）。外部ソースにも収録なし → 提案: remove_kanji 知樹、友響
+- [ ] `first_name_man_org.csv:とものり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「丈」「生」「進」「大」「勲」「量」「乃」に「のり」の名乗りは見当たらず、「典」に「とも」の名乗りもない（知丈・知生・智進・智大・奉勲・朋勲・友量・友乃・典憲）。外部ソースにも収録なし → 提案: remove_kanji 知丈、知生、智進、智大、奉勲、朋勲、友量、友乃、典憲
+- [ ] `first_name_man_org.csv:ともひこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「明彦」の「明」に「とも」の名乗りは一般的でない（通常あきひこ）。外部ソースにも収録なし → 提案: remove_kanji 明彦
+- [ ] `first_name_man_org.csv:ともみち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「明道」の「明」に「とも」の名乗りは一般的でない（通常あきみち）。外部ソースにも収録なし → 提案: remove_kanji 明道
+- [ ] `first_name_man_org.csv:ともひさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「智仁」の「仁」に「ひさ」の名乗りは見当たらない（通常ともひと）。外部ソースにも収録なし → 提案: remove_kanji 智仁
+- [ ] `first_name_man_org.csv:ともまさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「勇正」の「勇」に「とも」の名乗りは見当たらない。外部ソースにも収録なし → 提案: remove_kanji 勇正
+- [ ] `first_name_man_org.csv:ともむ:not_a_name` **not_a_name** (error/low): 「ともむ」は名として不自然な読みで、「奉矛」も外部ソースに収録なし。読みの切れた残骸の可能性 → 提案: none 
+- [ ] `first_name_man_org.csv:ともゆ:not_a_name` **not_a_name** (error/low): 「ともゆ」は名として不自然な読みで、「知諭」は「ともつぐ」等の表記と見られる。外部ソースに収録なし → 提案: none 
+- [ ] `first_name_man_org.csv:とよひこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「豊世彦」は「世」の分の音が読み「とよひこ」に含まれず、表記と読みが合わない → 提案: remove_kanji 豊世彦
+- [ ] `first_name_man_org.csv:どう:not_a_name` **not_a_name** (error/low): 「憧（どう）」は字音だけの 1 字名で、外部ソースに収録なし。人名としての用例が確認できない → 提案: none 
+- [ ] `first_name_man_org.csv:どく:not_a_name` **not_a_name** (error/low): 「独（どく）」は一般語の字音で、人名として不自然 → 提案: none 
+- [ ] `first_name_man_org.csv:なおあき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「直征」の「征」に「あき」の名乗りは見当たらない（通常なおゆき）。外部ソースにも収録なし → 提案: remove_kanji 直征
+- [ ] `first_name_man_org.csv:なかあき:romaji_reading_mismatch` **romaji_reading_mismatch** (error/high): 読み「なかあき」に対しローマ字が「nakaki」で「a」が1つ欠落している。ヘボン式では nakaaki → 提案: fix_romaji nakaaki
+- [ ] `first_name_man_org.csv:なおふみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「直央」の「央」に「ふみ」の読み・名乗りは無く、なおふみとは読めない（直史・直文などの誤記と思われる）。「肖史」の「肖」も「なお」と読む根拠が乏しい → 提案: remove_kanji 直央、肖史
+- [ ] `first_name_man_org.csv:なりと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「荷人」の「荷」に「なり」の名乗りは無い。「成時」の「時」は「と」と読まず、なりときの誤配置と思われる → 提案: remove_kanji 荷人、成時
+- [ ] `first_name_man_org.csv:なみと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「夏海人」は通常「なつみと」と読み、「夏」を「な」と読む根拠が乏しい。外部ソースにも収録なし → 提案: remove_row 
+- [ ] `first_name_man_org.csv:ながひ:not_a_name` **not_a_name** (error/low): 読み「ながひ」・表記「永日」は人名として不自然で、ながひさ等の途切れの可能性がある。外部ソースに収録なし → 提案: remove_row 
+- [ ] `first_name_man_org.csv:なかとみ:not_a_name` **not_a_name** (error/low): 「中臣」は古代の氏族名（姓）で、名としての用例が外部ソースに見当たらない → 提案: remove_row 
+- [ ] `first_name_man_org.csv:なりつね:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「斎庸」の「斎」は通常「なり」と読まず、「斉庸」の字形誤りの可能性がある → 提案: remove_row 
+- [ ] `first_name_man_org.csv:なりすけ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「誠育」の「育」に「すけ」の名乗りは一般的でない。外部ソースに収録なし → 提案: remove_kanji 誠育
+- [ ] `first_name_man_org.csv:なりひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「尚寛」の「尚」は「なり」と読まない（なおひろの表記の混入と思われる）。「成祐」の「祐」も「ひろ」と読む根拠が乏しい → 提案: remove_kanji 尚寛、成祐
+- [ ] `first_name_man_org.csv:なおとし:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「直功」の「功」に「とし」の名乗りは一般的でない。外部ソースに収録なし → 提案: remove_kanji 直功
+- [ ] `first_name_man_org.csv:なおひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「公博」の「公」を「なお」と読む根拠が乏しい。外部ソースに収録なし → 提案: remove_kanji 公博
+- [ ] `first_name_man_org.csv:なかとし:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「仲陽」の「陽」に「とし」の名乗りは一般的でない。外部ソースに収録なし → 提案: remove_kanji 仲陽
+- [ ] `first_name_man_org.csv:ねつい:not_a_name` **not_a_name** (error/medium): 「熱意」は一般名詞（意欲・情熱の意）で人名としての用例が見当たらない。スクレイピング残骸の可能性が高い → 提案: remove_row 
+- [ ] `first_name_man_org.csv:ねん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「熱」の音はネツ、訓はあつ(い)で、「ねん」とは読めない。名乗りにも「ねん」はない → 提案: remove_row 
+- [ ] `first_name_man_org.csv:のぞむ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「眺」の訓は「ながめる」で、「のぞむ」と読む名乗りは一般的でない（NDL では「眺」は「ながむ」の用例のみ） → 提案: remove_kanji 眺
+- [ ] `first_name_man_org.csv:のふゆき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 「伸幸」は「のぶゆき」（NDL 69 件・Wikidata 2 件）。「のふゆき」は濁点落ちの誤記 → 提案: fix_reading のぶゆき
+- [ ] `first_name_man_org.csv:のふゆき:romaji_reading_mismatch` **romaji_reading_mismatch** (error/high): 読みを「のぶゆき」に直すのに合わせ、ローマ字も nofuyuki から nobuyuki に直す → 提案: fix_romaji nobuyuki
+- [ ] `first_name_man_org.csv:のぶかつ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「尚」「能」に「のぶ」の名乗りは一般的でなく、「尚克」「能克」を「のぶかつ」と読むのは疑わしい（NDL・Wikidata に用例なし） → 提案: remove_kanji 尚克、能克
+- [ ] `first_name_man_org.csv:のぶきよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「享」の名乗りは「あきら・すすむ・たか・みち・ゆき」等で「きよ」はない。「伸享」は「のぶゆき」等の誤配置の疑い → 提案: remove_kanji 伸享
+- [ ] `first_name_man_org.csv:のぶつぐ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「統」の名乗りは「おさむ・すみ・つな・のり・むね・もと」等で「のぶ」は一般的でない（NDL・Wikidata に「統次/のぶつぐ」の用例なし） → 提案: remove_kanji 統次
+- [ ] `first_name_man_org.csv:のぶなり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「陽」に「のぶ」の名乗りは一般的でない。「陽成」は陽成天皇（ようぜい）として知られ、「のぶなり」の用例が見当たらない → 提案: remove_kanji 陽成
+- [ ] `first_name_man_org.csv:のぶみち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「統」に「みち」の名乗りは一般的でなく、「暢統」を「のぶみち」と読むのは疑わしい（用例なし） → 提案: remove_kanji 暢統
+- [ ] `first_name_man_org.csv:のりと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「昭」の名乗りは「あき・あきら・てる・はる」等で「のり」は一般的でない。「昭人」は「あきと」の誤配置の疑い → 提案: remove_kanji 昭人
+- [ ] `first_name_man_org.csv:のりひと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「士」「尊」「稚」に「のり」の名乗りは一般的でなく、「士人」「尊仁」「稚士」を「のりひと」と読むのは疑わしい（NDL・Wikidata に用例なし） → 提案: remove_kanji 士人、尊仁、稚士
+- [ ] `first_name_man_org.csv:のりふみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「陛」の名乗りは「のぼる・きざはし・たかし」等で「のり」とは読めない（NDL は「陛」を「たかし」「のぼる」の用例のみ） → 提案: remove_kanji 陛史
+- [ ] `first_name_man_org.csv:のりみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「己」は「おのれ・き・こ」で「み」とは読みにくい（「巳」との混同の疑い）。「典己」を「のりみ」と読む用例が見当たらない → 提案: remove_row 
+- [ ] `first_name_man_org.csv:のりやす:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「倫」の名乗りは「のり・とも・みち・ひと・つね」等で「やす」は一般的でなく、「則倫」を「のりやす」と読むのは疑わしい → 提案: remove_kanji 則倫
+- [ ] `first_name_man_org.csv:はつふみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「創」は名乗りで「はじめ・つくる」等であり「はつ」と読む根拠が薄い。外部ソースに収録なし → 提案: remove_kanji 創史
+- [ ] `first_name_man_org.csv:ひさと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「隼」を「と」、「友」を「と」、「桐」「紘」「申」を「ひさ」、「己」を「と」と読む名乗りは一般的でなく、いずれも外部ソースに収録なし → 提案: remove_kanji 久隼、久友、桐人、紘里、寿己、申人
+- [ ] `first_name_man_org.csv:ひさのり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「仁」「是」に「ひさ」の名乗りは一般的でない。外部ソースに収録なし → 提案: remove_kanji 仁徳、是徳
+- [ ] `first_name_man_org.csv:ひさはる:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「正」を「はる」と読む名乗りは一般的でない。外部ソースに収録なし → 提案: remove_kanji 久正
+- [ ] `first_name_man_org.csv:ひさみち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「仁」に「ひさ」の名乗りは一般的でない。外部ソースに収録なし → 提案: remove_kanji 仁道
+- [ ] `first_name_man_org.csv:ひさみつ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「恭」に「ひさ」の名乗りは一般的でない。外部ソースに収録なし → 提案: remove_kanji 恭充
+- [ ] `first_name_man_org.csv:ひさゆき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「桐」「剛」を「ひさ」、「祐」を「ゆき」と読む名乗りは一般的でない。外部ソースに収録なし → 提案: remove_kanji 桐亨、剛征、寿祐
+- [ ] `first_name_man_org.csv:ひろあき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 洋介・洋輔は「ようすけ」の表記で、介・輔に「あき」の読みはなく「ひろあき」とは読めない。郊紀の郊、巧晃の巧には「ひろ」の名乗りがない（NDL・Wikidata に該当なし）。 → 提案: remove_kanji 洋介、洋輔、郊紀、巧晃
+- [ ] `first_name_man_org.csv:ひろただ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 代忠の代には「ひろ」の読み・名乗りがなく「ひろただ」とは読めない（NDL・Wikidata に該当なし）。 → 提案: remove_kanji 代忠
+- [ ] `first_name_man_org.csv:ひでのぶ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 秀史の史、秀臣の臣には「のぶ」の名乗りがなく、それぞれ「ひでふみ」「ひでおみ」の表記の混入と見られる。秀昇の昇も「のぶ」とは通常読まない。 → 提案: remove_kanji 秀史、秀臣
+- [ ] `first_name_man_org.csv:ひろかつ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 湖勝の湖に「ひろ」の名乗りがなく、洋力の力に「かつ」の名乗りがない（NDL・Wikidata に該当なし）。 → 提案: remove_kanji 湖勝、洋力
+- [ ] `first_name_man_org.csv:ひでかつ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 英力の力に「かつ」の名乗りがなく「ひでかつ」とは読みにくい（NDL・Wikidata に該当なし）。 → 提案: remove_kanji 英力
+- [ ] `first_name_man_org.csv:ひでたか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 英正の正、秀和の和には「たか」の名乗りがなく「ひでたか」とは読みにくい（NDL・Wikidata に該当なし）。 → 提案: remove_kanji 英正、秀和
+- [ ] `first_name_man_org.csv:ひろのぶ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 拓史の史、大智の智、大典の典、博通の通、寛朗の朗には「のぶ」の名乗りがなく「ひろのぶ」とは読みにくい（NDL・Wikidata に該当なし）。 → 提案: remove_kanji 拓史、大智、大典、博通、寛朗
+- [ ] `first_name_man_org.csv:ひろかず:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 順和の順、祥一の祥には「ひろ」の名乗りがなく、浩且の且は「かつ」で「かず」とは読みにくい（NDL・Wikidata に該当なし）。 → 提案: remove_kanji 順和、祥一、浩且
+- [ ] `first_name_man_org.csv:ひろもり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 博司は通常ひろし・ひろじ。司をもりと読む用例は乏しく、NDL・Wikidata にもひろもりの記録なし → 提案: remove_kanji 博司
+- [ ] `first_name_man_org.csv:びぞう:not_a_name` **not_a_name** (error/low): 備像は人名としての用例が見当たらず（NDL・Wikidata に記録なし）、一般語（像）を含む不自然な表記 → 提案: remove_row 
+- [ ] `first_name_man_org.csv:ふうき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 風来は通常ふうらい（NDL 3 件はふうらい）。ふうきと読む根拠が乏しい → 提案: remove_kanji 風来
+- [ ] `first_name_man_org.csv:ふさひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 弦をふさと読む用例は乏しく、弦寛は NDL・Wikidata に記録なし → 提案: remove_kanji 弦寛
+- [ ] `first_name_man_org.csv:ふさゆき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 聡之は NDL ではさとし・としゆき。聡をふさと読むのは総との混同の可能性 → 提案: remove_kanji 聡之
+- [ ] `first_name_man_org.csv:ふみひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 稔はとし・みのる・なり等で、ひろと読む根拠が乏しい。文稔は NDL・Wikidata に記録なし → 提案: remove_kanji 文稔
+- [ ] `first_name_man_org.csv:ほくば:not_a_name` **not_a_name** (error/low): 北馬は浮世絵師 蹄斎北馬の画号として知られ、実名としての用例か疑わしい（NDL の 3 件も号の可能性） → 提案: remove_row 
+- [ ] `first_name_man_org.csv:ぼうど:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 芽土: 「芽」は め・が と読み、ぼう の読み・名乗りはない（茅 との混同の可能性）。NDL・Wikidata に用例なし。唯一の表記のため行ごと外す → 提案: remove_row 
+- [ ] `first_name_man_org.csv:まきお:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 真甲雄: 「甲」は こう・かん・きのえ で、き の名乗りとして一般的でなく まきお と読めない。NDL・Wikidata に用例なし → 提案: remove_kanji 真甲雄
+- [ ] `first_name_man_org.csv:まさしげ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 元薫: NDL 典拠の読みは もとしげ（1 件）。「元」を まさ と読むのは一般的でなく、まさしげ の裏付けなし → 提案: remove_kanji 元薫
+- [ ] `first_name_man_org.csv:まさずみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 勝積: 「積」は つみ・つむ・せき で すみ の名乗りとして一般的でない。正速: 「速」を すみ と読む例は乏しい。いずれも NDL・Wikidata に用例なし → 提案: remove_kanji 勝積、正速
+- [ ] `first_name_man_org.csv:まさてる:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 正哲: NDL の読みは まさのり（8 件）・まさあき（4 件）・まさてつ・まさとし 等で、まさてる の用例なし。「哲」を てる と読むのは一般的でない → 提案: remove_kanji 正哲
+- [ ] `first_name_man_org.csv:まさなお:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 純尚: 「純」は すみ・あつ・きよ・いと 等で まさ の名乗りとして一般的でない。NDL・Wikidata に まさなお の用例なし → 提案: remove_kanji 純尚
+- [ ] `first_name_man_org.csv:まさひで:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 政誘: 「誘」は ゆう・さそう・いざ で ひで と読めない（medium）。公之・昌之: 「之」は ゆき・これ・の が一般的で ひで は確認できず、NDL の読みは きみゆき・まさゆき（112 件）等（low） → 提案: remove_kanji 政誘、公之、昌之
+- [ ] `first_name_man_org.csv:まさひと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 尉人: 「尉」は じょう・やす で まさ と読めない（medium）。泰知: 「泰」を まさ、「知」を ひと と読む根拠に乏しく、NDL の読みは やすとも・たいち（medium）。晶寛・正寛・大寛: 「寛」は ひろ で ひと とは読みにくく、NDL の読みは あきひろ・まさひろ（31 件）・たいかん 等（low）。亮仁: 「亮」は あき・すけ・りょう で まさ とは読みにくく、NDL の読みは あきひと（low）。眞三仁: 「三」が読みに対応せず余る（low） → 提案: remove_kanji 尉人、泰知、晶寛、正寛、大寛、亮仁、眞三仁
+- [ ] `first_name_man_org.csv:まさむね:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 倫宗: 「倫」は のり・とも・みち・ひとし 等で まさ の名乗りとして一般的でない。NDL・Wikidata に用例なし → 提案: remove_kanji 倫宗
+- [ ] `first_name_man_org.csv:ますお:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 剛男: 「剛」は ごう・たけ・たか・つよ で ます と読めない。NDL の読みは たけお（4 件）・たかお・たつお・よしお で ますお の用例なし → 提案: remove_kanji 剛男
+- [ ] `first_name_man_org.csv:むねひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 佑・祐は名乗りで「すけ・ゆう・たすく」等と読み「ひろ」とは読みにくい。NDL では宗佑・宗祐は「そうすけ」等で収録され「むねひろ」の用例なし → 提案: remove_kanji 宗佑、宗祐
+- [ ] `first_name_man_org.csv:もとてる:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 玄の名乗りに「もと」はなく、玄輝は NDL で「げんき」の用例のみ。元輝との混同の可能性 → 提案: remove_kanji 玄輝
+- [ ] `first_name_man_org.csv:やすみつ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 通は名乗りで「みち・とおる・ゆき」等と読み「みつ」とは読みにくい。康通は「やすみち」としての用例がある → 提案: remove_kanji 康通
+- [ ] `first_name_man_org.csv:むもん:not_a_name` **not_a_name** (error/low): 無門は禅僧の道号（無門慧開など）として知られ、俗名としての用例が乏しい（NDL 2 件） → 提案: remove_row 
+- [ ] `first_name_man_org.csv:ゆうや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「夕雅」の「雅」は が／まさ／みやび で、や とは読みにくい（NDL・Wikidata に ゆうや の用例なし。ゆうが の表記と考えられる）。「勇和」の「和」を や と読む根拠が乏しい（外部ソースに用例なし）。「脩也」の「脩」は音 シュウ・訓 おさむ で、ゆう と読む根拠が乏しい（外部ソースに用例なし） → 提案: remove_kanji 夕雅、勇和、脩也
+- [ ] `first_name_man_opti.csv:かずあき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「焼」「弁」「朋」には あき の読み・名乗りがなく、「航」にも かず の名乗りがない。一焼・一弁・和朋・航陽 は かずあき と読めない。NDL・Wikidata に用例なし → 提案: remove_kanji 一焼、一弁、和朋、航陽
+- [ ] `first_name_man_opti.csv:かずひこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「久」の読み・名乗りは ひさ・つね・なが などで、ひこ はない。和久 は かずひさ の表記で、かずひこ とは読めない。NDL・Wikidata に用例なし → 提案: remove_kanji 和久
+- [ ] `first_name_man_opti.csv:かずとも:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「真」「衡」には とも の読み・名乗りがない。一真・一衡 は かずとも と読めない。NDL・Wikidata に用例なし → 提案: remove_kanji 一真、一衡
+- [ ] `first_name_man_opti.csv:かずなり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「尚」「貴」の名乗りに なり は一般的でない（尚 は なお・ひさ、貴 は たか・あつ）。一尚・和尚・和貴 を かずなり と読む根拠が乏しい。NDL・Wikidata に用例なし → 提案: remove_kanji 一尚、和尚、和貴
+- [ ] `first_name_man_opti.csv:かずとし:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「航」に かず の名乗りが見当たらず、航哉 を かずとし と読む根拠が乏しい。NDL・Wikidata に用例なし → 提案: remove_kanji 航哉
+- [ ] `first_name_man_opti.csv:あつや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「昌」の名乗りは まさ・あき・よし などで あつ は一般的でない。昌也 を あつや と読む根拠が乏しい。NDL・Wikidata に用例なし → 提案: remove_kanji 昌也
+- [ ] `first_name_man_opti.csv:あきひで:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「嗣」の名乗りは つぐ・つぎ・さね などで あき は一般的でない。嗣豪 を あきひで と読む根拠が乏しい。NDL・Wikidata に用例なし → 提案: remove_kanji 嗣豪
+- [ ] `first_name_man_opti.csv:おさむ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 己・資・宗・習・将・大・導 は一般的な名乗りに おさむ がなく、NDL・Wikidata にも おさむ での用例がない。単漢字の名乗り拡張による誤登録の疑い → 提案: remove_kanji 己、資、宗、習、将、大、導
+- [ ] `first_name_man_org.csv:りんたろう:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「彬」の音は ヒン、名乗りは あき・あきら・よし などで りん はない（林 との字形の連想による誤読の可能性）。NDL・Wikidata に用例なし → 提案: remove_kanji 彬太郎
+- [ ] `first_name_man_opti.csv:かずひさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「恭」の名乗りは やす・たか・ゆき などで ひさ は一般的でなく、「桐」も ひさ と読む根拠が乏しい。和恭・一桐 を かずひさ と読む用例は NDL・Wikidata にない → 提案: remove_kanji 和恭、一桐
+- [ ] `first_name_man_opti.csv:かずま:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「和篤」の篤は あつ・しげ・とく 等で「ま」と読まない（NDL では かずのり）。「亮寿馬」の亮は あき・すけ・りょう 等で「か」と読めず かずま にならない → 提案: remove_kanji 和篤、亮寿馬
+- [ ] `first_name_man_opti.csv:かずや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「和夫」は かずお（NDL 1,116 件）、「和生」も かずお・かずき 等で、夫・生 を「や」と読む根拠がない → 提案: remove_kanji 和夫、和生
+- [ ] `first_name_man_opti.csv:かつあき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「勝豪」の豪は たけ・かた・ひで 等で「あき」と読む名乗りが見当たらない → 提案: remove_kanji 勝豪
+- [ ] `first_name_man_opti.csv:かつひさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「旦寿」の旦は あさ・あき・ただし 等で「かつ」と読まない（且 との取り違えの可能性） → 提案: remove_kanji 旦寿
+- [ ] `first_name_man_opti.csv:かつひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「裕弘」の裕は ひろ・やす・すけ 等で「かつ」と読まない（NDL では やすひろ）。「旦広」の旦も「かつ」と読まない（且 との取り違えの可能性） → 提案: remove_kanji 裕弘、旦広
+- [ ] `first_name_man_opti.csv:きょうた:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「挙大」の挙は音 キョ・訓 あげる で「きょう」と読まない → 提案: remove_kanji 挙大
+- [ ] `first_name_man_opti.csv:きよひと:not_a_name` **not_a_name** (error/low): 「巨人」は一般名詞（NDL では きょじん）で、巨 を「きよ」と読む根拠も弱い → 提案: remove_kanji 巨人
+- [ ] `first_name_man_opti.csv:けいし:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「肇志」の肇は はじめ・ただし・とし（音 チョウ）で「けい」と読まない（NDL では ただし・としゆき） → 提案: remove_kanji 肇志
+- [ ] `first_name_man_opti.csv:こたろう:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「巨太郎」の巨は キョ・おお・なお 等で「こ」と読まない → 提案: remove_kanji 巨太郎
+- [ ] `first_name_man_opti.csv:さだあき:romaji_reading_mismatch` **romaji_reading_mismatch** (error/high): 読み さだあき に対しローマ字が sadaki で「a」が 1 つ欠落している。正しくは sadaaki → 提案: fix_romaji sadaaki
+- [ ] `first_name_man_opti.csv:たいが:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「大神」の 神 は音 シン・ジン、訓 かみ で、単独で「が」と読む根拠がない（「が」になるのは おおがみ→おおが のように かみ が連濁・縮約する場合）。NDL典拠では 大神 は おおがみ 23 人・おおが 12 人で、「たいが」と読む用例は NDL典拠・Wikidata に 0 件。ただし当て読みの名の可能性を否定しきれないため low。 → 提案: remove_kanji 大神
+- [ ] `first_name_man_opti.csv:しげと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「滋史」の 史 は音 シ、名乗り ふみ・ひと・ちか 等で「と」と読む根拠がない。NDL典拠では 滋史 は しげふみ 1 人で、「しげと」と読む用例は NDL典拠・Wikidata に 0 件（同じデータセットの しげふみ 行に 滋史 が収録済み）。しげひと／しげふみ の読み違いの可能性があるが、確度は low。 → 提案: remove_kanji 滋史
+- [ ] `first_name_man_opti.csv:たかひと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「有希」はゆき（あき）と読む表記で、たかひとと読めない。「社」にたかの名乗りはない。「剛兵」の「兵」にひとの読み・名乗りはない。 → 提案: remove_kanji 有希、社史、剛兵
+- [ ] `first_name_man_opti.csv:たかゆき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「祟之」は「崇之」の誤字（祟=たたり、たかと読まない）。「孝虎」の「虎」、「隼斗」の「斗」、「高主」の「主」、「貴輝」の「輝」にゆきの読みはない。「季之」の「季」、「攻侑」の「攻」、「容幸」の「容」にたかの名乗りはない。 → 提案: remove_kanji 祟之、孝虎、隼斗、高主、貴輝、季之、攻侑、容幸
+- [ ] `first_name_man_opti.csv:たくや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「卓治」の「治」、「拓育」の「育」、「拓郁」の「郁」にやの読みはない（たくじ・たくいく等の誤配置とみられる）。 → 提案: remove_kanji 卓治、拓育、拓郁
+- [ ] `first_name_man_opti.csv:ただあき:romaji_reading_mismatch` **romaji_reading_mismatch** (error/medium): 読みはただあき（忠+明 の二語構成で長音ではない）のに、ローマ字が tadaki（ただき）になっている。 → 提案: fix_romaji tadaaki
+- [ ] `first_name_man_opti.csv:だいち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「大一」はだいいち／ひろかずと読むのが普通で、だいちと読むのは疑わしい。 → 提案: remove_kanji 大一
+- [ ] `first_name_man_opti.csv:とおる:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「耐」「予」「太」にとおるの読み・名乗りは確認できない。 → 提案: remove_kanji 耐、予、太
+- [ ] `first_name_man_opti.csv:としあき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「富氏章」は富(と)・氏(し)を当てた3字表記で、としあきの名として不自然。NDL・Wikidata に用例なし → 提案: remove_kanji 富氏章
+- [ ] `first_name_man_opti.csv:としたか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「英」を「とし」と読む名乗りは確認できず、英貴は通常ひでたか。NDL・Wikidata に用例なし → 提案: remove_kanji 英貴
+- [ ] `first_name_man_opti.csv:としひで:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「慶一」は慶(けい/よし)・一で通常けいいち/よしかず、としひでとは読みにくい。「利季」の季は「ひで」と読まない。NDL・Wikidata に用例なし → 提案: remove_kanji 慶一、利季
+- [ ] `first_name_man_opti.csv:ともかず:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「教」を「かず」と読む名乗りは確認できず。NDL・Wikidata に用例なし → 提案: remove_kanji 友教
+- [ ] `first_name_man_opti.csv:ともたか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「健」「容」を「たか」と読む名乗りは確認できず。NDL・Wikidata に用例なし → 提案: remove_kanji 智健、智容
+- [ ] `first_name_man_opti.csv:ともなり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「宜」「樹」「響」を「なり」と読む名乗りは確認できず。NDL・Wikidata に用例なし → 提案: remove_kanji 大宜、知樹、友響
+- [ ] `first_name_man_opti.csv:とものり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 恵・典を「とも」、将・丈・布・温・大・量を「のり」と読む名乗りは確認できず。「友乃」は「ともの」と読む表記で「り」が欠ける。いずれも NDL・Wikidata に用例なし → 提案: remove_kanji 恵範、典憲、興将、知丈、知布、智温、智大、友量、友乃
+- [ ] `first_name_man_opti.csv:ともはる:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「仁」を「とも」、「靖」を「はる」と読む用例が乏しい。NDL・Wikidata に該当表記の用例なし → 提案: remove_kanji 仁晴、智靖
+- [ ] `first_name_man_opti.csv:ともひこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「明」を「とも」と読む名乗りは一般的でなく、明彦は通常あきひこ。NDL・Wikidata に用例なし → 提案: remove_kanji 明彦
+- [ ] `first_name_man_opti.csv:ともひさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「仁」を「ひさ」と読む名乗りは確認できず。NDL・Wikidata に用例なし → 提案: remove_kanji 智仁
+- [ ] `first_name_man_opti.csv:ともまさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「勇」を「とも」と読む名乗りは確認できず、勇正は通常いさまさ等。NDL・Wikidata に用例なし → 提案: remove_kanji 勇正
+- [ ] `first_name_man_opti.csv:ともみち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「明」を「とも」と読む名乗りは一般的でなく、明道は通常あきみち。NDL・Wikidata に用例なし → 提案: remove_kanji 明道
+- [ ] `first_name_man_opti.csv:ともみつ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「輝」を「みつ」と読む用例は乏しい。NDL・Wikidata に用例なし → 提案: remove_kanji 智輝
+- [ ] `first_name_man_opti.csv:なおあき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「宜」を「なお」、「征」を「あき」と読む名乗りは確認できず。NDL・Wikidata に用例なし → 提案: remove_kanji 宜明、直征
+- [ ] `first_name_man_opti.csv:なりひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「尚」を「なり」と読む名乗りは確認できず、尚寛は通常なおひろ。NDL・Wikidata に用例なし → 提案: remove_kanji 尚寛
+- [ ] `first_name_man_opti.csv:なりまさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「盛」を「まさ」と読む名乗りは確認できず、業盛は通常なりもり。NDL・Wikidata に用例なし → 提案: remove_kanji 業盛
+- [ ] `first_name_man_opti.csv:ねんじ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「捻」は「ひねる」の字で人名用漢字として不自然。「稔治」の誤記と見られる。NDL・Wikidata に用例なし → 提案: remove_kanji 捻治
+- [ ] `first_name_man_opti.csv:のぞむ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「眺」は「ながめる」で、単字で「のぞむ」と読む名は確認できず（望・臨なら妥当）。NDL・Wikidata に用例なし → 提案: remove_kanji 眺
+- [ ] `first_name_man_opti.csv:ひろあき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 洋介・洋輔はようすけ/ひろすけと読む表記で、介・輔に「あき」の名乗りはなく（介は一般的でない）、ようすけの表記の混入と考えられる（確度中）。加えて確度低で、啓有（有に「あき」の名乗りなし）、寛盟・弘盟（盟に「あき」の名乗りなし）、雄明（雄に「ひろ」の名乗りなし）、巧晃（巧に「ひろ」の名乗りなし）、広洋（洋に「あき」の名乗りなし）。いずれも読みが通らない疑い → 提案: remove_kanji 洋介、洋輔、啓有、寛盟、弘盟、雄明、巧晃、広洋
+- [ ] `first_name_man_opti.csv:ひかり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 光人は「人」を「り」と読む根拠がなく、みつと・こうと等の表記。ひかりとは読みにくい → 提案: remove_kanji 光人
+- [ ] `first_name_man_opti.csv:ひでたか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 英正（正に「たか」の名乗りなし）、秀財（財に「たか」の名乗りは一般的でない） → 提案: remove_kanji 英正、秀財
+- [ ] `first_name_man_opti.csv:ひでのぶ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 秀史（史に「のぶ」の名乗りなし）、秀臣（臣に「のぶ」の名乗りなし） → 提案: remove_kanji 秀史、秀臣
+- [ ] `first_name_man_opti.csv:ひろのぶ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 寛朗（朗に「のぶ」の名乗りなし）、大智（智に「のぶ」の名乗りなし）、大典（典に「のぶ」の名乗りなし）、拓史（史に「のぶ」の名乗りなし） → 提案: remove_kanji 寛朗、大智、大典、拓史
+- [ ] `first_name_man_opti.csv:ひろかず:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 弘教（教に「かず」の名乗りなし）、順和（順に「ひろ」の名乗りなし）、祥一（祥に「ひろ」の名乗りなし） → 提案: remove_kanji 弘教、順和、祥一
+- [ ] `first_name_man_opti.csv:ひろやす:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 博貫は貫に「やす」の名乗りがなく、ひろつら・ひろぬき等の表記と考えられる → 提案: remove_kanji 博貫
+- [ ] `first_name_man_opti.csv:まさとも:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 政伯は伯に「とも」の名乗りがなく、まさのり・まさたか等の表記と考えられる → 提案: remove_kanji 政伯
+- [ ] `first_name_man_opti.csv:まさのぶ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 匡史: 史に「のぶ」の名乗りはなく、NDL では まさし・まさふみ・まさひと 等の読みのみ。宜信: 宜に「まさ」の名乗りはなく NDL では よしのぶ。慎恒: 慎に「まさ」の名乗りがなく、外部ソースにも用例なし → 提案: remove_kanji 匡史、宜信、慎恒
+- [ ] `first_name_man_opti.csv:まさひで:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 公之・昌之: 之に「ひで」の名乗りはなく、NDL では まさゆき（昌之 112 件・公之 4 件）等の読み。政誘: 誘に「ひで」の名乗りはなく、外部ソースにも用例なし → 提案: remove_kanji 公之、昌之、政誘
+- [ ] `first_name_man_opti.csv:まさひと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 泰知: 泰に「まさ」、知に「ひと」の名乗りはなく、NDL では たいち・やすとも。晶寛・正寛・大寛: 寛に「ひと」の名乗りは一般的でなく、NDL では あきひろ・まさひろ・たいかん 等。尉人: 尉に「まさ」の名乗りはなく、外部ソースにも用例なし → 提案: remove_kanji 泰知、晶寛、正寛、大寛、尉人
+- [ ] `first_name_man_opti.csv:まさみち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 昌紀・仁紀: 紀に「みち」の名乗りはなく、NDL では まさのり・まさき／よしのり・にき 等の読みのみ → 提案: remove_kanji 昌紀、仁紀
+- [ ] `first_name_man_opti.csv:まさや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 純也: 純に「まさ」の名乗りはなく、NDL では じゅんや（53 件）。真在哉: 在を「さ」と読む根拠がなく、外部ソースにも用例なし → 提案: remove_kanji 純也、真在哉
+- [ ] `first_name_man_opti.csv:まさやす:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 昌求: 求に「やす」の名乗りはなく、外部ソースにも用例なし → 提案: remove_kanji 昌求
+- [ ] `first_name_man_opti.csv:まさゆき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 純幸: 純に「まさ」の名乗りはなく、NDL では すみゆき → 提案: remove_kanji 純幸
+- [ ] `first_name_man_opti.csv:むねひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 宗佑・宗祐: 佑・祐に「ひろ」の名乗りはなく、NDL では そうすけ・そうゆう 等 → 提案: remove_kanji 宗佑、宗祐
+- [ ] `first_name_man_opti.csv:もとひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 基祥: 祥に「ひろ」の名乗りはなく NDL では もとさち。基祐: 祐に「ひろ」の名乗りはなく NDL では もとすけ。基陽: 陽に「ひろ」の名乗りは一般的でなく NDL では もとはる → 提案: remove_kanji 基祥、基祐、基陽
+- [ ] `first_name_man_opti.csv:ゆうや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「和」に「や」、「雅」に「や」、「脩」に「ゆう」の読み（音・名乗り）がなく、勇和・夕雅・脩也を「ゆうや」とは読めない。NDL・Wikidata にこの読みの用例なし（夕雅は NDL に別読みのみ） → 提案: remove_kanji 勇和、夕雅、脩也
+- [ ] `first_name_man_opti.csv:やすひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「宇」「悠」に「ひろ」の名乗りは一般的でなく、泰宇・泰悠を「やすひろ」と読む根拠が乏しい。NDL・Wikidata にこの読みの用例なし（泰宇は NDL に別読みのみ） → 提案: remove_kanji 泰宇、泰悠
+- [ ] `first_name_man_opti.csv:よういち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「暢」は音チョウ、名乗りのぶ・とおる等で「よう」の読みは一般的でない。NDL には暢一の別読み（のぶかず等）のみで「よういち」の用例なし → 提案: remove_kanji 暢一
+- [ ] `first_name_man_opti.csv:ようじ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「仁」を「じ」と読むのは一般的でなく、陽仁を「ようじ」と読む根拠が乏しい。NDL には陽仁の別読み（あきひと等）のみ → 提案: remove_kanji 陽仁
+- [ ] `first_name_man_opti.csv:よしみち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「義眞」の眞（真）にみちの名乗りはなく、よしみちとは読めない。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 義眞
+- [ ] `first_name_man_opti.csv:りゅうま:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「瑠真」は るま と読む表記で、瑠を りゅう とは読まない。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 瑠真
+- [ ] `first_name_man_opti.csv:れいじ:not_a_name` **not_a_name** (error/low): 「隷二」の隷は奴隷の意で人名に用いるとは考えにくい。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 隷二
+- [ ] `first_name_woman_org.csv:あいか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「愛堅」の堅、「愛秋」の秋は か と読めない。「鮎華」の鮎は あい と読めない（あゆ）。いずれも NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 愛堅、愛秋、鮎華
+- [ ] `first_name_woman_org.csv:あいが:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「愛香」は あいか と読む表記で、香を が と読む根拠がない。NDL・Wikidata・JMnedict に収録なし（あいか行の誤記の疑い） → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:あいさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 「舞子」は まいこ と読む表記で、あいさ とは読めない → 提案: remove_kanji 舞子
+- [ ] `first_name_woman_org.csv:あいじゅん:not_a_name` **not_a_name** (error/low): 「愛順（あいじゅん）」は朝鮮系の名（エスン）の音読みの疑い。日本人の女性名として不自然 → 提案: none 
+- [ ] `first_name_woman_org.csv:あいず:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「愛受」の受を ず と読む根拠が乏しく、人名として不自然。NDL・Wikidata・JMnedict に収録なし → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:あいせき:not_a_name` **not_a_name** (error/medium): 「愛石」は江戸時代の画僧・愛石などの号として知られる表記で、女性の名とは考えにくい → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:あいへい:wrong_gender_file` **wrong_gender_file** (error/low): 「愛平（あいへい）」は「平」止めで男性名の形。女性名ファイルにあるのは不自然（NDL 1 件） → 提案: move_to_file first_name_man_org.csv
+- [ ] `first_name_woman_org.csv:あいろう:wrong_gender_file` **wrong_gender_file** (error/medium): 「愛郎（あいろう）」は「郎」止めの男性名。JMnedict でも男性、NDL 3 件 → 提案: move_to_file first_name_man_org.csv
+- [ ] `first_name_woman_org.csv:あかえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「珠愛」の珠は あか と読めない（たま・じゅ）。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 珠愛
+- [ ] `first_name_woman_org.csv:あかこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「紹子」の紹は あき・つぐ で、あか とは読めない（あきこ の誤りの疑い）。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 紹子
+- [ ] `first_name_woman_org.csv:あかつ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「暁」は あかつき と読み、あかつ で切れるのは読みの欠落（スクレイピング残骸）の疑い。あかつき行に同じ表記がある → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:あかひこ:wrong_gender_file` **wrong_gender_file** (error/low): 「朱日子（あかひこ）」は「ひこ」止めで男性名の形。女性名ファイルにあるのは不自然。NDL・Wikidata・JMnedict に収録なし → 提案: none 
+- [ ] `first_name_woman_org.csv:あかみ:not_a_name` **not_a_name** (error/low): 「赤見」は地名・姓として知られ、女性の名としての用例が見当たらない。NDL・Wikidata・JMnedict に収録なし → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:あかよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「晶代」の晶は あき で、あか とは読めない（あきよ の誤りの疑い）。NDL・Wikidata・JMnedict に収録なし → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:あがさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「朱草」を あがさ と読む根拠がない（朱は あけ・あか、草は くさ）。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 朱草
+- [ ] `first_name_woman_org.csv:あきつ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「秋妃津」は 秋（あき）・津（つ）で読みが尽き、妃が余る。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 秋妃津
+- [ ] `first_name_woman_org.csv:あきな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 璃奈・杏奈・央菜はいずれも「あき」と読む字を含まない（璃=り、杏=あん/きょう/もも、央=おう/なか/ひさ）。それぞれ りな・あんな・おうな 等の表記で、あきな とは読めない → 提案: remove_kanji 璃奈、杏奈、央菜
+- [ ] `first_name_woman_org.csv:あきは:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 秋桜花は秋桜（こすもす）＋花で、あきは と読むには「桜」が無音になり不自然 → 提案: remove_kanji 秋桜花
+- [ ] `first_name_woman_org.csv:あきほ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 彩帆（あやほ/さほ）・実穂（みほ）・珠穂（たまほ/しゅほ）・歩実（あゆみ/ほみ）・穂歩（ほほ）は「あき」に当たる字を含まず、あきほ とは読めない → 提案: remove_kanji 彩帆、実穂、珠穂、歩実、穂歩
+- [ ] `first_name_woman_org.csv:あさえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 粛（しゅく）・彩（あや/さ）に「あさ」の読みがなく、粛枝・彩恵を あさえ とは読みにくい → 提案: remove_kanji 粛枝、彩恵
+- [ ] `first_name_woman_org.csv:あさの:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 梓乃は 梓（あずさ/し）＋乃 で しの・あずの と読む表記。「あさ」の読みはなく あさの とは読めない → 提案: remove_kanji 梓乃
+- [ ] `first_name_woman_org.csv:あさひ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 春妃は はるひ と読む表記。春に「あさ」の読みはない → 提案: remove_kanji 春妃
+- [ ] `first_name_woman_org.csv:あさよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 真沙代は まさよ、麻里代は まりよ と読む表記。麻咲佳・麻采代は字数・読みが あさよ に対応しない（咲・采が余る） → 提案: remove_kanji 真沙代、麻咲佳、麻里代、麻采代
+- [ ] `first_name_woman_org.csv:あずな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 杏沙は あずさ と読む表記で、沙に「な」の読みはない → 提案: remove_kanji 杏沙
+- [ ] `first_name_woman_org.csv:あつな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 抄（しょう）に「あつ」の読みはなく、抄奈は あつな と読めない → 提案: remove_kanji 抄奈
+- [ ] `first_name_woman_org.csv:あつよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 晶（あき/まさ）・勝（かつ/まさ）に「あつ」の読みは一般的でなく、晶代は あきよ、勝代は かつよ と読む表記。温央の央に「よ」の読みはない → 提案: remove_kanji 晶代、勝代、温央
+- [ ] `first_name_woman_org.csv:あづさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 愛彩は あいさ/あさ と読む表記で「づ」に当たる字がない → 提案: remove_kanji 愛彩
+- [ ] `first_name_woman_org.csv:あみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 亜扇の扇（せん/おうぎ）に「み」の読みはない。雅美は まさみ と読む表記で、雅に「あ」の読みはない → 提案: remove_kanji 亜扇、雅美
+- [ ] `first_name_woman_org.csv:あやえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 綾耶江 は あや＋や＋え で、あやえ と読むには 耶 が余る。 → 提案: remove_kanji 綾耶江
+- [ ] `first_name_woman_org.csv:あやお:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 邑（むら・さと・ゆう）、浦（うら・ほ）、青（あお・せい）はどれも『お』と読まない。彩邑・文浦・綾青 を あやお と読む根拠がない。 → 提案: remove_kanji 彩邑、文浦、綾青
+- [ ] `first_name_woman_org.csv:あやぎ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 彩衣 は あやい／あやえ と読む表記で、衣 に『ぎ』の読みはない。 → 提案: remove_kanji 彩衣
+- [ ] `first_name_woman_org.csv:あやし:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 綾織 は あやおり（あやお）と読む表記で、あやし とは読めない。あやし という読み自体も人名らしくない。 → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:あやじ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 文珠 は もんじゅ（文殊）を連想させる表記で、珠 は『じゅ・す・たま』と読み『じ』とは読まない。あやじ の根拠が弱い。 → 提案: remove_kanji 文珠
+- [ ] `first_name_woman_org.csv:あやな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 彩夏・彩花 は あやか と読む表記で、夏・花 を『な』と読む根拠が弱い。彰凡 の 凡（ぼん・はん・なみ）も『な』とは読みにくい。 → 提案: remove_kanji 彩夏、彩花、彰凡
+- [ ] `first_name_woman_org.csv:あやめ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 愛優女 は あ＋ゆ＋め で あゆめ と読む表記で、あやめ ではない。彩文 の 文 は『あや・ふみ・ぶん・もん』で『め』と読まない。 → 提案: remove_kanji 愛優女、彩文
+- [ ] `first_name_woman_org.csv:あやも:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 毬 は『まり・きゅう』と読み『も』と読まない。文毬 を あやも と読む根拠がない。 → 提案: remove_kanji 文毬
+- [ ] `first_name_woman_org.csv:あゆい:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 阿惟 は あい と読む表記で、『ゆ』に当たる字がない。 → 提案: remove_kanji 阿惟
+- [ ] `first_name_woman_org.csv:あゆさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 愛沙 は あいさ と読む表記で、愛 を『あゆ』とは読まない。歩里 は あゆり と読む表記で、あゆさ ではない（あゆり の行に同じ表記がある）。 → 提案: remove_kanji 愛沙、歩里
+- [ ] `first_name_woman_org.csv:ありさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 亜紗 は あさ と読む表記で『り』に当たる字がない。愛佐・愛沙 は あいさ と読み、愛 を『あり』とは読まない。妙（たえ・みょう）と 朝（あさ・ちょう）は『さ』と読まず、亜理妙・有妙・有朝 は読めない。侑（ゆう・ゆき・すすむ）は『あ』と読まない。 → 提案: remove_kanji 亜紗、愛佐、愛沙、亜理妙、有妙、有朝、侑里咲
+- [ ] `first_name_woman_org.csv:いおこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 祝子 は のりこ・ときこ・いわいこ などと読む表記で、祝 を『いお』と読む根拠がない。 → 提案: remove_kanji 祝子
+- [ ] `first_name_woman_org.csv:いつか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 五月香: 五=いつ、香=か として残る「月」に当てられる読みがなく、「いつか」と読めない（五月は通常さつき）。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 五月香
+- [ ] `first_name_woman_org.csv:いつよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 五月代: 五=いつ、代=よ として「月」に当てる読みがなく、「いつよ」と読めない（五月は通常さつき）。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 五月代
+- [ ] `first_name_woman_org.csv:いつほ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 威穂: 威の読み・名乗りは い・たけ・たける・つよし・とし・のり 等で「いつ」がなく、威穂は「いほ」にしかならない。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 威穂
+- [ ] `first_name_woman_org.csv:いとは:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 緒羽: 緒の読み・名乗りは お・いとぐち・ちょ・しょ・つぐ 等で「いと」は一般的でない（意味からの当て読みの可能性はある）。NDL・Wikidata・JMnedict に収録なし → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:いより:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 偉与: 与の読み・名乗りは よ・あたえ・とも・くみ 等で「より」がなく、偉与は「いよ」にしかならない（同じ行の伊由は由=よりで妥当）。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 偉与
+- [ ] `first_name_woman_org.csv:うらら:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 麗未: 未は「ら」と読めず、「うらら」に当たらない（れいみ／うるみ等の読みが自然） → 提案: remove_kanji 麗未
+- [ ] `first_name_woman_org.csv:うらん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 美蘭: 美を「う」と読む名乗りは一般的でなく、「みらん」の誤配置の可能性 → 提案: remove_kanji 美蘭
+- [ ] `first_name_woman_org.csv:えつよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 恵世・恵代・惠代: 恵(え)+世/代(よ)で「えよ」にしかならず、「つ」に当たる字がない → 提案: remove_kanji 恵世、恵代、惠代
+- [ ] `first_name_woman_org.csv:えみな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 甘奈: 甘は「あま／かん」で「えみ」と読めない（あまな・かんな） → 提案: remove_kanji 甘奈
+- [ ] `first_name_woman_org.csv:えみよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 恵代: 恵(え)+代(よ)で「えよ」にしかならず「み」に当たる字がない → 提案: remove_kanji 恵代
+- [ ] `first_name_woman_org.csv:えり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 允（いん・まこと・ただ）・季（き・すえ・とし）・依（い・え・より）・圭（けい・か・きよ）・悦（えつ）・合（ごう・あい）・誉（よ・ほまれ）・芸（げい）はいずれも「え」または「り」に当たらない。海燕は鳥名・中国人名で「えり」と読めない → 提案: remove_kanji 允理、永季、英依、海燕、圭里、恵悦、恵合、恵季、江季、誉理、芸里
+- [ ] `first_name_woman_org.csv:える:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 絵衣: 衣は「い／え／ころも」で「る」と読めず、「えい」の誤配置と思われる → 提案: remove_kanji 絵衣
+- [ ] `first_name_woman_org.csv:おとえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 吟依・吟恵: 吟は「ぎん」で「おと」と読む名乗りは確認できない → 提案: remove_kanji 吟依、吟恵
+- [ ] `first_name_woman_org.csv:おりえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 繊は「せん・ほそ」で「おり」と読めず織の誤記の疑い。生は「え」と読まず織生をおりえとは読みにくい → 提案: remove_kanji 繊枝、織生
+- [ ] `first_name_woman_org.csv:かえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 佳代の代は「よ」で「かよ」、香伎の伎は「き・ぎ」で「かき」、加妃の妃は「ひ・き」で「え」と読まない。薫悦の薫に「か」の読みは一般的でない → 提案: remove_kanji 佳代、香伎、加妃、薫悦
+- [ ] `first_name_woman_org.csv:かえん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 嘉榮の榮は「えい」で「かえい」と読むのが自然。「えん」とは読まない → 提案: remove_kanji 嘉榮
+- [ ] `first_name_woman_org.csv:かお:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 佳保・佳穂・加帆は保・穂・帆が「ほ」で「かほ」、香織は「かおり」の表記。「かお」とは読まない → 提案: remove_kanji 佳保、佳穂、加帆、香織
+- [ ] `first_name_woman_org.csv:かおこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 保・穂は「ほ」で、佳保子・佳穂子・加保子・加穂子・花穂子・賀保子は「かほこ」の表記。「かおこ」とは読まない → 提案: remove_kanji 佳保子、佳穂子、加保子、加穂子、花穂子、賀保子
+- [ ] `first_name_woman_org.csv:かおみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 佳央は「かお」で「み」に当たる字がない → 提案: remove_kanji 佳央
+- [ ] `first_name_woman_org.csv:かがえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 香恵は通常「かえ」で、「が」に当たる字がない → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:かがみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 香美は通常「かみ・よしみ」で、「が」に当たる字がない → 提案: remove_kanji 香美
+- [ ] `first_name_woman_org.csv:かがり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 星を「かがり」と読む根拠が乏しい（かがりは篝） → 提案: remove_kanji 星
+- [ ] `first_name_woman_org.csv:かぎり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 崖は「がけ・がい」で「かぎ」と読まない → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:かぐみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 果美は「かみ」で「ぐ」に当たる字がない。香果も「かぐみ」とは読みにくい → 提案: remove_kanji 果美、香果
+- [ ] `first_name_woman_org.csv:かざみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 香水は「こうすい」で「かざみ」と読めない。風夢の夢は「む・ゆめ」で「み」と読まない → 提案: remove_kanji 香水、風夢
+- [ ] `first_name_woman_org.csv:かずか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 枝は「え・えだ・し」で「かず」と読む根拠が乏しい → 提案: remove_kanji 枝香
+- [ ] `first_name_woman_org.csv:かずき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 良は「よし・りょう」で「かず」と読む根拠が乏しい → 提案: remove_kanji 良紀
+- [ ] `first_name_woman_org.csv:かずは:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 初は「はつ・うい・もと」で「かず」と読む根拠が乏しい → 提案: remove_kanji 初羽
+- [ ] `first_name_woman_org.csv:かずほ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 一葉の葉は「は」で「かずは」、和布は「わかめ」で布を「ほ」と読まない。香久穂は「かくほ」で「ず」に当たる字がない → 提案: remove_kanji 一葉、和布、香久穂
+- [ ] `first_name_woman_org.csv:かづえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 佳江津は字順どおりだと「かえつ」で、「かづえ」とは読めない → 提案: remove_kanji 佳江津
+- [ ] `first_name_woman_org.csv:かづき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 香卯月は 香(か)+卯月(うづき) で「かうづき」となり「かづき」とは読めない → 提案: remove_kanji 香卯月
+- [ ] `first_name_woman_org.csv:かづこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 聡子の 聡 に「かず」の名乗りは一般的でなく、「かづこ」と読む根拠が乏しい → 提案: remove_kanji 聡子
+- [ ] `first_name_woman_org.csv:かづみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 勝美は通常「かつみ」で、勝 に「かず」の名乗りは一般的でない。効美の 効 も「かづ」と読む根拠が乏しい → 提案: remove_kanji 勝美、効美
+- [ ] `first_name_woman_org.csv:かなやわ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 読み「かなやわ」は不自然な読みで、表記 加奈 は「かな」としか読めない。スクレイピング残骸とみられる → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:かのみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 華乃弓は 弓(ゆみ) を含み「かのゆみ」となり「かのみ」とは読めない → 提案: remove_kanji 華乃弓
+- [ ] `first_name_woman_org.csv:かのん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 楓望の 楓 は「かえで・ふう」、望 は「のぞむ・もう・ぼう」で「かのん」と読む根拠が乏しい → 提案: remove_kanji 楓望
+- [ ] `first_name_woman_org.csv:かやの:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 芽乃の 芽 は「め・が」で「かや」とは読めない（茅・萱との混同とみられる） → 提案: remove_kanji 芽乃
+- [ ] `first_name_woman_org.csv:かよえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 加文枝の 文 は「ふみ・あや・ぶん」等で「よ」と読む根拠が乏しい → 提案: remove_kanji 加文枝
+- [ ] `first_name_woman_org.csv:かよみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 香美は 香(か)+美(み) で「かみ」「よしみ」等と読み、「かよみ」の「よ」に当たる字がない → 提案: remove_kanji 香美
+- [ ] `first_name_woman_org.csv:からん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 匂蘭の 匂 は国字で「におい」としか読まず、「か」と読む根拠が乏しい → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:かりん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 果凌の 凌 は「りょう・しのぐ」、夏麗の 麗 は「れい・り」で、いずれも「りん」と読む根拠が乏しい → 提案: remove_kanji 果凌、夏麗
+- [ ] `first_name_woman_org.csv:かれん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 一恋の 一 を「か」と読む根拠が乏しい（一 は「かず・はじめ」等） → 提案: remove_kanji 一恋
+- [ ] `first_name_woman_org.csv:かんな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 紺奈の 紺 は「こん」で「かん」とは読めない。画奈の 画 も「が・かく」で「かん」と読む根拠が乏しい → 提案: remove_kanji 紺奈、画奈
+- [ ] `first_name_woman_org.csv:きいちご:not_a_name` **not_a_name** (error/low): 黄苺（きいちご）は植物名の一般名詞で、人名としての用例が確認できない → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:きくよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 基久良は 良 を含み「きくら」と読むのが自然で「きくよ」とは読みにくい。菊久代は 菊(きく)+久(く)+代(よ) で「きくくよ」となり読みと合わない → 提案: remove_kanji 基久良、菊久代
+- [ ] `first_name_woman_org.csv:きさと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 恭は音キョウ、名乗りもやす・ゆき・たか等で「き」と読む根拠が乏しく、恭里を「きさと」と読むのは不自然。外部ソースに用例なし → 提案: remove_kanji 恭里
+- [ ] `first_name_woman_org.csv:きしこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 欣は音キン・ゴン、名乗りはやす・よし等で「き」と読む根拠が乏しい。欣資子を「きしこ」と読むのは不自然。外部ソースに用例なし → 提案: remove_kanji 欣資子
+- [ ] `first_name_woman_org.csv:きたみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 霧は訓きり・音ムで「き」単独の読みは一般的でない。霧多美を「きたみ」と読む根拠が乏しい。外部ソースに用例なし → 提案: remove_kanji 霧多美
+- [ ] `first_name_woman_org.csv:きな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 如は音ジョ・ニョ、名乗りもゆき・なお等で「き」と読む根拠が乏しい（如月の「きさらぎ」は熟字訓）。外部ソースに用例なし → 提案: remove_kanji 如奈
+- [ ] `first_name_woman_org.csv:きぬえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 紗は音サ・シャ、名乗りすず・たえ等で、単独で「きぬ」と読むのは一般的でない。紗衣・紗英は通常「さえ」。外部ソースに用例なし → 提案: remove_kanji 紗衣、紗英
+- [ ] `first_name_woman_org.csv:きぬよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 衣生は生を「よ」と読む根拠が乏しい。貴衣世は貴(き)衣(い/え)世(よ)で「ぬ」に当たる字がなく「きぬよ」と読めない。布代は布(ぬの)を「きぬ」と読む根拠がない。外部ソースに用例なし → 提案: remove_kanji 衣生、貴衣世、布代
+- [ ] `first_name_woman_org.csv:きほ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 聖は名乗りきよ・さと・ひじり等で「き」単独の読みは一般的でない。外部ソースに用例なし → 提案: remove_kanji 聖歩
+- [ ] `first_name_woman_org.csv:きほこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 公は音コウ・ク、訓きみで「き」単独の読みは一般的でない。外部ソースに用例なし → 提案: remove_kanji 公保子
+- [ ] `first_name_woman_org.csv:きみい:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 候は音コウ・訓そうろうで「きみ」とは読まない。名乗りに「きみ」を持つ侯の誤記と考えられる。読み「きみい」自体も不自然で外部ソースに用例なし → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:きみの:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 聖を「きみ」と読む名乗りは一般的でない。外部ソースに用例なし → 提案: remove_kanji 聖乃
+- [ ] `first_name_woman_org.csv:きよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 喜勇は勇（ユウ・いさむ）を「よ」と読めない。恭代・圭代は恭・圭を「き」と読む根拠が乏しい。聖代は聖=きよなら「きよよ」となり、聖を「き」と読む根拠も乏しい。外部ソースに用例なし → 提案: remove_kanji 喜勇、恭代、圭代、聖代
+- [ ] `first_name_woman_org.csv:きよか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 喜代絵は絵が「え」で「か」と読めず「きよえ」の誤配置と考えられる。静咲は咲（さき・ショウ）を「か」と読めない。外部ソースに用例なし → 提案: remove_kanji 喜代絵、静咲
+- [ ] `first_name_woman_org.csv:きよの:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 彩は名乗りあや・いろ・たみ等で「きよ」と読む根拠がない。彩乃は通常「あやの」。外部ソースに用例なし → 提案: remove_kanji 彩乃
+- [ ] `first_name_woman_org.csv:きりこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 杏は音キョウ・アン、訓あんずで「き」単独の読みは一般的でない。外部ソースに用例なし → 提案: remove_kanji 杏里子
+- [ ] `first_name_woman_org.csv:きりん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 榎は訓えのき・音カで「き」と読むのは無理がある（えのきの末尾のみ）。榎林を「きりん」と読む根拠がない。外部ソースに用例なし → 提案: remove_kanji 榎林
+- [ ] `first_name_woman_org.csv:きわ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 枝は訓えだ・音シ、名乗りえ・しげ等で「き」と読む根拠が乏しい。外部ソースに用例なし → 提案: remove_kanji 枝和
+- [ ] `first_name_woman_org.csv:こづえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 「己津乃」の「乃」は「の」であり「え」とは読めない。こづえの表記として不成立（こづの等の誤り）。NDL・Wikidata・JMnedict いずれにも収録なし → 提案: remove_kanji 己津乃
+- [ ] `first_name_woman_org.csv:ことえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 「紀乃」は「ことの」等と読む表記で、「乃」を「え」とは読めない。同表記はことの行にも収録済みで、ことえ行への混入と考えられる → 提案: remove_kanji 紀乃
+- [ ] `first_name_woman_org.csv:ことい:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「琴姫」の「姫」は「ひめ／き」で「い」と読む根拠が乏しい。ことい の読みでは JMnedict・NDL・Wikidata に収録なし → 提案: remove_kanji 琴姫
+- [ ] `first_name_woman_org.csv:くりみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「丘利美」の「丘」は「おか／キュウ」で「く」とは読めない。外部ソースにも収録なし → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:くるめ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「薫女」の「薫」を「くる」と読む根拠が乏しい（くん・かおる・くに 等）。外部ソースにも収録なし → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:くみえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「工未永」の「永」を「え」と読む根拠が乏しい（えい・なが・ひさ 等）。外部ソースにも収録なし → 提案: remove_kanji 工未永
+- [ ] `first_name_woman_org.csv:くにか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「那香」の「那」を「くに」と読む根拠が乏しい。くにか の読みでは外部ソースに収録なし（JMnedict には別の読みで収録あり） → 提案: remove_kanji 那香
+- [ ] `first_name_woman_org.csv:ことみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「琴規」の規、「琴妙」の妙、「今都美」の今は一般に「み」「こ」と読まない。名乗りとしても根拠が見当たらない（NDL・Wikidata に用例なし） → 提案: remove_kanji 琴規、琴妙、今都美
+- [ ] `first_name_woman_org.csv:こゆき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「姫雪」の姫は「ひめ・き」で「こ」とは読まない。NDL・Wikidata に用例なし → 提案: remove_kanji 姫雪
+- [ ] `first_name_woman_org.csv:さあこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「少旭子」の少は「しょう・すく・お」で「さ」とは読まず、旭を「あ」とする根拠も乏しい。NDL・Wikidata に用例なし → 提案: remove_kanji 少旭子
+- [ ] `first_name_woman_org.csv:さあみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「沙畢」の畢は「ひつ・おわる」で「あみ」とは読めない。NDL・Wikidata に用例なし → 提案: remove_kanji 沙畢
+- [ ] `first_name_woman_org.csv:さえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「思愛」の思は「し・おもう」で「さ」と読めない。「謝恵」の謝（しゃ）、「抄恵」の抄（しょう）、「沙画」の画（が・かく）もそれぞれ「さ」「え」と読む根拠が乏しい。いずれも NDL・Wikidata に用例なし → 提案: remove_kanji 思愛、謝恵、抄恵、沙画
+- [ ] `first_name_woman_org.csv:さえか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「冴月」の月は「つき・げつ・がつ」で「か」とは読めない。NDL・Wikidata に用例なし → 提案: remove_kanji 冴月
+- [ ] `first_name_woman_org.csv:さえみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「少枝美」の少は「しょう・すく・お」で「さ」とは読まない（「小」の誤記の可能性）。NDL・Wikidata に用例なし → 提案: remove_kanji 少枝美
+- [ ] `first_name_woman_org.csv:さえり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「妙恵理」の妙は「みょう・たえ」で「さ」とは読めない。NDL・Wikidata に用例なし → 提案: remove_kanji 妙恵理
+- [ ] `first_name_woman_org.csv:さお:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「沙穂」は「さほ」の表記で、穂を「お」と読む根拠が乏しい。NDL・Wikidata に用例なし → 提案: remove_kanji 沙穂
+- [ ] `first_name_woman_org.csv:さきえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「咲苗」の苗は「なえ・びょう」で「え」単独には読めない（咲苗は「さなえ」）。NDL・Wikidata に用例なし → 提案: remove_kanji 咲苗
+- [ ] `first_name_woman_org.csv:さちほ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「玲穂」の玲は「れい・あきら」で「さち」とは読めない。NDL・Wikidata に用例なし → 提案: remove_kanji 玲穂
+- [ ] `first_name_woman_org.csv:さやみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「紗美」は紗をさやと読む必要があり無理がある。「祐矢美」は祐をさと読む根拠が弱い → 提案: remove_kanji 紗美、祐矢美
+- [ ] `first_name_woman_org.csv:さゆき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「抄幸」の抄（ショウ・すく）をさと読む根拠が見当たらない → 提案: remove_kanji 抄幸
+- [ ] `first_name_woman_org.csv:さゆこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「佐斎子」の斎をゆと読むのは古語に限られ、人名表記として不自然（誤記の可能性） → 提案: remove_kanji 佐斎子
+- [ ] `first_name_woman_org.csv:さゆら:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「幸由礼」の礼（レイ）をらと読む根拠が見当たらない → 提案: remove_kanji 幸由礼
+- [ ] `first_name_woman_org.csv:さわよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「清世」の清をさわと読む根拠が弱い（さわは爽・沢など） → 提案: remove_kanji 清世
+- [ ] `first_name_woman_org.csv:しいな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「沙菜」の沙はさ・すなでしいとは読めない。「梓奈」「静菜」も梓・静をしいと読む根拠がない → 提案: remove_kanji 梓奈、沙菜、静菜
+- [ ] `first_name_woman_org.csv:しおみ:not_a_name` **not_a_name** (error/low): 「潮見」は地名・姓として一般的で、女性の名としては疑わしい → 提案: remove_kanji 潮見
+- [ ] `first_name_woman_org.csv:しおり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「詩緒」はしお、「詩里」はしりとしか読めず、りやおが欠ける。「梨」単独・「美織」はしおりと読めない。「志和理」の和、「紫合里」の合をおと読む根拠がない。「至宝里」「抄理」も読みとの対応が不自然 → 提案: remove_kanji 志和理、紫合里、至宝里、詩緒、詩里、抄理、美織、梨
+- [ ] `first_name_woman_org.csv:しずか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「史愛」は愛をずかと読めない。「志文香」の文、「志律香」の律をずと読む根拠がない（津の誤記の可能性）。「静鈴」の鈴はかと読めない。「涼華」「涼香」は涼をしずと読む根拠がなく、すずかの表記と考えられる → 提案: remove_kanji 史愛、志文香、志律香、静鈴、涼華、涼香
+- [ ] `first_name_woman_org.csv:しずは:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「粛葉」の粛（シュク）をしずと読む根拠が弱い → 提案: remove_kanji 粛葉
+- [ ] `first_name_woman_org.csv:しずよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「志司代」の司をずと読む根拠がない → 提案: remove_kanji 志司代
+- [ ] `first_name_woman_org.csv:しほこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「望」は音ボウ・モウ、訓のぞむ・もちで「ほ」と読む根拠がない。「畝」もうね・せが一般的で「ほ」と読むのは疑わしい。NDL・Wikidata・JMnedict いずれも収録なし → 提案: remove_kanji 志望子、嗣畝子
+- [ ] `first_name_woman_org.csv:じゅりあ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「余」はよ・あまりで「あ」とは読まない（「亜」の誤りの可能性）。外部ソースに収録なし → 提案: remove_kanji 樹里余
+- [ ] `first_name_woman_org.csv:すずよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「鈴生」は「生」を「よ」と読む根拠が乏しい。「寿鶴世」は「鶴」を「ず」と読む必要があり不自然。いずれも外部ソースに収録なし → 提案: remove_kanji 鈴生、寿鶴世
+- [ ] `first_name_woman_org.csv:すみは:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「紀」はのり・き・とし等で「すみ」と読むのは一般的でない。外部ソースに収録なし → 提案: remove_kanji 紀葉
+- [ ] `first_name_woman_org.csv:せいな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「彩」はさい・あやで「せい」とは読まない。「雫」はしずく・だで「な」とは読まない。いずれも外部ソースに収録なし → 提案: remove_kanji 彩菜、清雫
+- [ ] `first_name_woman_org.csv:せるみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 清瑠は「せ・る」までしか読めず、「み」に当たる字がない。外部ソースにも収録なし → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:せりあ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 紗は「さ・しゃ」で「せ」とは読まない。紗璃亜は「さりあ」の表記。外部ソースにも収録なし → 提案: remove_kanji 紗璃亜
+- [ ] `first_name_woman_org.csv:たきえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 英に「たき」の読み・名乗りはない（英恵は「はなえ・ひでえ」など）。外部ソースにも収録なし → 提案: remove_kanji 英恵
+- [ ] `first_name_woman_org.csv:たくこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 薫を「たく」と読むのは「薫く」の古訓に限られ、名としての薫子は「かおるこ・のぶこ」など。外部ソースにも収録なし → 提案: remove_kanji 薫子
+- [ ] `first_name_woman_org.csv:たづこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 畔は「あぜ・くろ・ほとり・はん」で「た」と読む根拠がない。外部ソースにも収録なし → 提案: remove_kanji 畔津子
+- [ ] `first_name_woman_org.csv:たまお:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 妙は「たえ・みょう」で「お」と読む根拠が乏しい。外部ソースにも収録なし → 提案: remove_kanji 玉妙
+- [ ] `first_name_woman_org.csv:たまほ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「浦」はうら・ほ（ぽ）と読めず「ほ」に当たらない。外部ソースに収録なし → 提案: remove_kanji 珠浦
+- [ ] `first_name_woman_org.csv:たまみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「已」は巳の誤字、「朱・陽・瑠」はたまと読めない、「扇・知・緑・民・明」はみと読めない、「珠真美」はたままみ、「田真弓・珠弓」はたまゆみの読み。いずれも外部ソースに収録なし → 提案: remove_kanji 珠已、朱美、珠扇、珠知、珠緑、珠民、珠明、珠真美、田真弓、珠弓、陽美、瑠美
+- [ ] `first_name_woman_org.csv:たまよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「麗」はたまと読まない。「保麻容」は保をたと読む根拠が弱い。外部ソースに収録なし → 提案: remove_kanji 麗代、保麻容
+- [ ] `first_name_woman_org.csv:たゆこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「幸」はこと読めず、たゆき向けの表記。外部ソースに収録なし → 提案: remove_kanji 多由幸
+- [ ] `first_name_woman_org.csv:ちあこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「絢」はあや、ちあやか（ちあこ）の読みとして不自然。外部ソースに収録なし → 提案: remove_kanji 千絢香
+- [ ] `first_name_woman_org.csv:ちあや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「七」はちと読まない（なな・な）。外部ソースに収録なし → 提案: remove_kanji 七彩
+- [ ] `first_name_woman_org.csv:ちえか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「支」はえと読まない（干支のえは干）。外部ソースに収録なし → 提案: remove_kanji 千支佳
+- [ ] `first_name_woman_org.csv:ちえみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「智恵」はちえでみが欠落。「日」はえと読まない。「直」はちと読まない。外部ソースに収録なし → 提案: remove_kanji 智恵、知日美、直枝美
+- [ ] `first_name_woman_org.csv:ちかよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「晶」はよと読まない。外部ソースに収録なし → 提案: remove_kanji 凡晶
+- [ ] `first_name_woman_org.csv:ちぐさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「千枝」はちえ・ちえだで、ぐさと読む字がない。外部ソースに収録なし → 提案: remove_kanji 千枝
+- [ ] `first_name_woman_org.csv:ちさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「志」はちと読まない。「想」「粧」はさと読まない。外部ソースに収録なし → 提案: remove_kanji 志紗、智想、智粧
+- [ ] `first_name_woman_org.csv:ちさき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「未」はさきと読まない。外部ソースに収録なし → 提案: remove_kanji 千未
+- [ ] `first_name_woman_org.csv:ちさと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「京・公・幸・寿・真・吏・倫・伶」はさとと読む根拠がない（吏は里の誤記の疑い）。「智妙珠」「智登」はちさとに当たらない。外部ソースに収録なし → 提案: remove_kanji 千京、千公、千幸、千寿、千真、千吏、千倫、千伶、智妙珠、智登
+- [ ] `first_name_woman_org.csv:ちさよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「昌」はよと読まない。外部ソースに収録なし → 提案: remove_kanji 千佐昌
+- [ ] `first_name_woman_org.csv:ちづ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「静」はしずでづと読まない。外部ソースに収録なし → 提案: remove_kanji 千静
+- [ ] `first_name_woman_org.csv:ちなえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「多」はなと読まず、ちたえの表記。外部ソースに収録なし → 提案: remove_kanji 知多江
+- [ ] `first_name_woman_org.csv:ちひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「帆・扇・緩・末・祥・永」はひろと読む根拠が弱い。外部ソースに収録なし → 提案: remove_kanji 千帆、千扇、千緩、知末、千祥、千永
+- [ ] `first_name_woman_org.csv:ちふみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「紋」はふみと読まない（文の誤記の疑い）。外部ソースに収録なし → 提案: remove_kanji 千紋
+- [ ] `first_name_woman_org.csv:ちぇこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 読み「ちぇこ」は日本人名の読みとして不自然で、ローマ字は chieko。千英子は既に ちえこ 行に収録済み（NDL 5 件）のため重複行 → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:ちほ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「千凡」の凡（ボン・ハン・およそ）、「智皓」の皓（コウ・しろい・ひかる）はいずれも「ほ」と読む根拠がない。NDL・Wikidata に用例なし。 → 提案: remove_kanji 千凡、智皓
+- [ ] `first_name_woman_org.csv:てるえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「享枝」の享（キョウ・名乗り: あき・すすむ・たか・みち・ゆき）に「てる」の読みは見当たらない。NDL・Wikidata に用例なし。 → 提案: remove_kanji 享枝
+- [ ] `first_name_woman_org.csv:ときみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「朗美」の朗（ロウ・名乗り: あき・あきら・お・さえ）に「とき」の読みは一般的でない。NDL・Wikidata に用例なし。 → 提案: remove_kanji 朗美
+- [ ] `first_name_woman_org.csv:とみよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「都己代」の己（コ・キ・おのれ）を「み」と読むのは巳との混同の可能性。NDL・Wikidata に用例なし。 → 提案: remove_kanji 都己代
+- [ ] `first_name_woman_org.csv:ともか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「智雅」の雅（ガ・まさ・みやび）、「友絵」の絵（エ・カイ）を「か」と読む根拠が薄い。NDL・Wikidata に用例なし。 → 提案: remove_kanji 智雅、友絵
+- [ ] `first_name_woman_org.csv:ともね:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「規称」は規（のり・ただ・もと）を「とも」、称（ショウ・な・のり）を「ね」と読む根拠がなく、ともね とは読めない。NDL・Wikidata に用例なし。 → 提案: remove_kanji 規称
+- [ ] `first_name_woman_org.csv:なえこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「尚子」「直子」はなおこと読む表記で、なえこには読めない（なおこの誤配置と思われる） → 提案: remove_kanji 尚子、直子
+- [ ] `first_name_woman_org.csv:なおか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「奈帆夏」は帆を「ほ」と読みなほかとなり、なおかには読めない → 提案: remove_kanji 奈帆夏
+- [ ] `first_name_woman_org.csv:なぎさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「抄」は音ショウ・訓すくう／うつすで、なぎさと読む根拠がない（渚・汀との取り違えの疑い） → 提案: remove_kanji 抄
+- [ ] `first_name_woman_org.csv:なつえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「夏螢」の螢はほたる／ケイで「え」と読めない。「奈律江」の律はリツで「つ」と読めず奈津江の誤記と思われる → 提案: remove_kanji 夏螢、奈律江
+- [ ] `first_name_woman_org.csv:なつか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「菜香」はなかと読む表記で「つ」に当たる字がなく、なつかには読めない → 提案: remove_kanji 菜香
+- [ ] `first_name_woman_org.csv:ななえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「菜恵」「菜江」はなえと読む表記で、ななえには一字足りない → 提案: remove_kanji 菜恵、菜江
+- [ ] `first_name_woman_org.csv:なほ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「樹穂」の樹はき／じゅ／たつきで「な」と読めない。「奈緒」はなおと読み、なほではない → 提案: remove_kanji 樹穂、奈緒
+- [ ] `first_name_woman_org.csv:のえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「野生」の「生」を「え」と読む用法は一般的でなく、一般名詞「やせい」とも重なる。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 野生
+- [ ] `first_name_woman_org.csv:ののみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「暖海」の「暖」を「のの」と読む根拠が乏しい。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 暖海
+- [ ] `first_name_woman_org.csv:のいちご:not_a_name` **not_a_name** (error/low): 「野苺（のいちご）」は植物の一般名詞で、人名としての用例が NDL・Wikidata・JMnedict に見当たらない → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:のりか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 乃嘉は「の」「か」で「り」に当たる字がなく「のか」としか読めない。貴・希にはいずれも「のり」の名乗りがなく、貴香・希佳を「のりか」とは読めない（「たかか／きか」などの誤配置とみられる）。NDL・Wikidata・JMnedict いずれにも収録なし → 提案: remove_kanji 乃嘉、貴香、希佳
+- [ ] `first_name_woman_org.csv:のりみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 規毎の「毎」は「まい・ごと・つね」で「み」と読めない（規美・規実の誤記とみられる）。外部ソースに収録なし → 提案: remove_kanji 規毎
+- [ ] `first_name_woman_org.csv:のりよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 教應の「應（応）」は「おう・まさ」で「よ」と読めない。外部ソースに収録なし → 提案: remove_kanji 教應
+- [ ] `first_name_woman_org.csv:はずき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 瑞樹は「みずき」の表記で、「瑞」に「は」の読みはなく「はずき」とは読めない。外部ソースに収録なし → 提案: remove_kanji 瑞樹
+- [ ] `first_name_woman_org.csv:ひでか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 秀苗の「苗」は「なえ・みょう・びょう」で「か」と読めない（「ひでなえ」等の表記の誤配置とみられる）。外部ソースに収録なし → 提案: remove_kanji 秀苗
+- [ ] `first_name_woman_org.csv:はゆり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 一字の「映」は「はゆ」「はゆる」（映ゆ・映ゆる）とは読めるが「はゆり」の読みは不自然。同バッチの はゆ・はゆる の行の表記が紛れ込んだ可能性。はゆり／映 の組は JMnedict に収録なし → 提案: remove_kanji 映
+- [ ] `first_name_woman_org.csv:ふうか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 遥香の「遥」は はるか/よう で、ふう とは読めない（はるか・ようか の表記）。外部ソースにも ふうか の用例なし → 提案: remove_kanji 遥香
+- [ ] `first_name_woman_org.csv:ふうこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 楓映子は 楓(ふう)+映(え)+子 で ふうえこ になり ふうこ と読めない。芙歩子は 芙(ふ)+歩(ほ/ぶ/ふ)+子 で ふうこ の う に当たる字がない。外部ソースに用例なし → 提案: remove_kanji 楓映子、芙歩子
+- [ ] `first_name_woman_org.csv:ふさよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 総美は 総(ふさ)+美(み) で ふさみ の表記（同じ ふさみ 行にも収録、NDL に ふさみ で 1 件）。美 は よ と読めず ふさよ には当たらない → 提案: remove_kanji 総美
+- [ ] `first_name_woman_org.csv:ふゆき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 双雪・双由紀の「双」は ふた/そう で、単独で ふ と読む根拠が乏しい（ふたゆき などの表記の可能性）。外部ソースに用例なし → 提案: remove_kanji 双雪、双由紀
+- [ ] `first_name_woman_org.csv:ふさの:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 滋乃の「滋」は しげ/じ が一般的で、ふさ と読む根拠が乏しい（しげの の表記の可能性）。外部ソースに ふさの の用例なし → 提案: remove_kanji 滋乃
+- [ ] `first_name_woman_org.csv:まあさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「希麻」の「希」は「き・まれ・のぞみ」で、まあさの「ま・あ」には当てられない。JMnedict に収録あり → 提案: remove_kanji 希麻
+- [ ] `first_name_woman_org.csv:まおこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「真邦子」の「邦」は「くに・ほう」でありお/まおには読めない → 提案: remove_kanji 真邦子
+- [ ] `first_name_woman_org.csv:まおり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「麻穂里」は「ま・ほ・り」でまほりと読む表記。まおりには読めない（「穂」に「お」の読みはない） → 提案: remove_kanji 麻穂里
+- [ ] `first_name_woman_org.csv:まきよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「眞代」は「ま・よ」でまよと読み、「き」に当たる字がない → 提案: remove_kanji 眞代
+- [ ] `first_name_woman_org.csv:まごか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 「円香」「窓花」はいずれも「まどか」と読む表記で、「まごか」は「まどか」の誤記と考えられる。まどかの行は別に存在する → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:まさほ:wrong_gender_file` **wrong_gender_file** (error/low): 「真輔」は「輔（ほ）」で読めなくはないが、通常は男性名「しんすけ」の表記であり女性名として不自然 → 提案: none 
+- [ ] `first_name_woman_org.csv:まちか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「真祐佳」の「祐」は「ゆう・すけ・さち」で、「ち」と読むのは無理がある → 提案: remove_kanji 真祐佳
+- [ ] `first_name_woman_org.csv:まなほ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「真夏穂」は「ま・なつ・ほ」でまなつほとなり、まなほには読めない → 提案: remove_kanji 真夏穂
+- [ ] `first_name_woman_org.csv:まよみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「真由美」は通常「まゆみ」と読む表記で、まよみの読みとしては誤配置と考えられる → 提案: remove_kanji 真由美
+- [ ] `first_name_woman_org.csv:まりさ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「真理妙」の「妙」は「たえ・みょう」で「さ」とは読めない → 提案: remove_kanji 真理妙
+- [ ] `first_name_woman_org.csv:まりな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「真伶梨」は「ま・れい・り」で、末尾が「な」に当たる字がない。JMnedict に収録あり → 提案: remove_kanji 真伶梨
+- [ ] `first_name_woman_org.csv:まりの:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「真合乃」の「合」は「あい・ごう・か」で「り」とは読めない → 提案: remove_kanji 真合乃
+- [ ] `first_name_woman_org.csv:ますよ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「圭世」の「圭」、「珠代」の「珠」はいずれも「ます」の名乗りが確認できない → 提案: remove_kanji 圭世、珠代
+- [ ] `first_name_woman_org.csv:まちえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「都恵」の「都」は「みやこ・と・つ」で「まち」の読みは一般的でない → 提案: remove_kanji 都恵
+- [ ] `first_name_woman_org.csv:みえはる:not_a_name` **not_a_name** (error/medium): 見栄晴（みえはる）は男性タレントの芸名として知られる表記で、実在の女性の名としての用例は見当たらない。芸名の混入と考えられる（女性名ファイルに置かれている点も不自然） → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:むねこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 宗根子 は「宗（むね）＋根（ね）＋子（こ）」で「むねねこ」となり、「むねこ」とは読みにくい。宗を「む」と読む用例は一般的でない → 提案: remove_kanji 宗根子
+- [ ] `first_name_woman_org.csv:みゆ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 未緩 の「緩」は通常「かん／ゆる(い)」で、「ゆ」単独の名乗りとしての用例は乏しく、名付けにも使われにくい字。他の表記は妥当 → 提案: remove_kanji 未緩
+- [ ] `first_name_woman_org.csv:ゆうな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 有梨の「梨」は「り/なし」で「な」とは読めず、有梨は「ゆうり」の表記（同ファイルのゆうり行にも有梨がある）。ゆうなの表記として誤り。 → 提案: remove_kanji 有梨
+- [ ] `first_name_woman_org.csv:もみ:not_a_name` **not_a_name** (error/low): 籾は稲のもみ殻を指す一般名詞で、人名の表記として用例が見当たらない（NDL・Wikidata・JMnedict いずれも収録なし）。 → 提案: remove_kanji 籾
+- [ ] `first_name_woman_org.csv:ゆみな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「有己奈」の「己」は「き・こ・おのれ」でありみと読めない（「巳」との混同と思われる）。「由允菜」の「允」は名乗りの「みつ」からみとする読みで、根拠が弱い → 提案: remove_kanji 有己奈、由允菜
+- [ ] `first_name_woman_org.csv:ゆりえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「由織絵」の「織」は「おり・しき」と読み、りとだけ読む用法は確認できない → 提案: remove_kanji 由織絵
+- [ ] `first_name_woman_org.csv:ゆりか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「珠理香」の「珠」は「たま・じゅ・す」と読みゆと読めない。「由梨耶」の「耶」はやでありかと読めない（ゆりやになる）。「友梨書」の「書」をかとする読みは不自然で「香」の誤記と思われる。「由合加」の「合」はりと読めない（「百合」からの誤推定と思われる）。「幸里香」の「幸」をゆとする読みは「ゆき」の一部しか使っておらず根拠が弱い → 提案: remove_kanji 珠理香、由梨耶、友梨書、由合加、幸里香
+- [ ] `first_name_woman_org.csv:ゆりの:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「由合乃」の「合」はりと読めない（「百合」からの誤推定と思われる） → 提案: remove_kanji 由合乃
+- [ ] `first_name_woman_org.csv:ゆんな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「潤」は「じゅん・うるう」と読み、ゆんは朝鮮語の読み。日本の名としてゆんなと読む根拠が弱い → 提案: remove_row 
+- [ ] `first_name_woman_org.csv:るりか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 瑠玲香: 「玲」を「り」と読むのは一般的でなく（れい/れ）、NDL・Wikidata・JMnedict いずれにも収録なし。「瑠璃香」の誤記の可能性 → 提案: remove_kanji 瑠玲香
+- [ ] `first_name_woman_opti.csv:あいか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 愛堅・愛秋: 「堅」「秋」を「か」と読む根拠が乏しい。葵香・鮎華: 「葵」「鮎」を「あい」と読むのは一般的でない。藍海: 「海」を「か」と読めない。いずれも NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 愛堅、愛秋、葵香、鮎華、藍海
+- [ ] `first_name_woman_opti.csv:あきな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 杏奈は「あんな」、璃奈は「りな」の表記で「杏」「璃」に「あき」の読みはない。陽成は「成」を「な」と読みにくく男性名（陽成天皇）風。明夏・愛希永は「夏」「永」を「な」と読む根拠が弱い。いずれも NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 杏奈、璃奈、陽成、明夏、愛希永
+- [ ] `first_name_woman_opti.csv:あきほ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 実穂（みほ）・珠穂: 「実」「珠」に「あき」の読みはない。歩実は「あゆみ」の表記、穂歩は「あき」に当たる字がない。彩帆・紋穂: 「彩」「紋」を「あき」と読む根拠が乏しい。いずれも NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 実穂、珠穂、歩実、穂歩、彩帆、紋穂
+- [ ] `first_name_woman_opti.csv:うらら:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 麗未: 「未」は「み」で「ら」と読めず、「うらみ」の表記に見える。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 麗未
+- [ ] `first_name_woman_opti.csv:うらん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 美蘭: 「美」を「う」と読む根拠がなく「みらん」の表記に見える → 提案: remove_kanji 美蘭
+- [ ] `first_name_woman_opti.csv:えな:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 衣生: 「生」を「な」と読む根拠が弱い。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 衣生
+- [ ] `first_name_woman_opti.csv:えり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 永季・恵季・江季: 「季」は「き」で「り」と読めない。永聖: 「聖」を「り」と読めない。英依: 「依」は「い」。恵悦: 「悦」は「えつ」。恵合: 「合」を「り」と読めない。海燕・海里: 「えり」と読めない（海里は「かいり」）。允理・圭里・芸里・誉理: 「允」「圭」「芸」「誉」を「え」と読む根拠がない。いずれも NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 允理、永季、永聖、海燕、海里、英依、恵悦、恵季、恵合、江季、圭里、芸里、誉理
+- [ ] `first_name_woman_opti.csv:かずは:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 初羽: 「初」に「かず」の読みはない（はつ/うい）。一翔: 「翔」を「は」と読む根拠が弱い。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 初羽、一翔
+- [ ] `first_name_woman_opti.csv:かづき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 香卯月: 「か＋うづき」で「かうづき」となり「かづき」と読めない。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 香卯月
+- [ ] `first_name_woman_opti.csv:きよか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 喜代絵: 「絵」は「え」で「か」と読めず「きよえ」の表記。汐香: 「汐」に「きよ」の読みはない。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 喜代絵、汐香
+- [ ] `first_name_woman_opti.csv:こゆき:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 姫雪: 「姫」を「こ」と読む根拠がない（ひめ/き）。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 姫雪
+- [ ] `first_name_woman_opti.csv:しおり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 美織は「みおり」、梨は単字で「しおり」と読めない。詩緒は「しお」で「り」が欠け、詩里は「お」が欠ける。志和理・紫合里: 「和」「合」を「お」と読めない。抄理: 「抄」を「しお」と読む根拠がない。いずれも NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 美織、梨、詩緒、詩里、志和理、紫合里、抄理
+- [ ] `first_name_woman_opti.csv:しずか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 史愛: 「しずか」と読めない。志律香: 「律」を「ず」と読めない。涼華・涼香: 「涼」は「すず/りょう」で「しず」ではない。清香・浄花・浄華・浄香・淑華・淑香・慎花: 「清」「浄」「淑」「慎」に「しず」の読みはなく意味からの当て読みに見える。いずれも NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 史愛、志律香、涼華、涼香、清香、浄花、浄華、浄香、淑華、淑香、慎花
+- [ ] `first_name_woman_opti.csv:しほこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 志布子: 「布」は「ふ/ぬの」で「ほ」と読む根拠が弱い。志望子: 「望」は「ぼう/もう」で「ほ」と読む根拠が弱い。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 志布子、志望子
+- [ ] `first_name_woman_opti.csv:じゅりあ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 樹里余: 「余」は「よ」で「あ」と読めない。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 樹里余
+- [ ] `first_name_woman_opti.csv:すずえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 宰江: 「宰」は「さい/つかさ」で「すず」と読めない → 提案: remove_kanji 宰江
+- [ ] `first_name_woman_opti.csv:ちえみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 智恵は「ちえ」で「み」が欠ける。智深: 「深」を「えみ」と読めない。智徳美: 「徳」を「え」と読めない。知日美: 「日」を「え」と読めない。いずれも NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 智恵、智深、智徳美、知日美
+- [ ] `first_name_woman_opti.csv:ちさと:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 千愛・千京・千幸・千寿・千真: 「愛」「京」「幸」「寿」「真」に「さと」の読みはない。千里登は「里」と「登」で音が重複。智妙珠・路里は「ちさと」と読めない。いずれも NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 千愛、千京、千幸、千寿、千真、千里登、智妙珠、路里
+- [ ] `first_name_woman_opti.csv:ちなつ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 千夏都: 「千夏」で「ちなつ」となり「都」が余る。NDL・Wikidata・JMnedict に収録なし → 提案: remove_kanji 千夏都
+- [ ] `first_name_woman_opti.csv:ちひろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「扇」は せん/おうぎ で ひろ と読む根拠がなく、「末」も すえ で ひろ とは読めない。外部ソースに用例なし → 提案: remove_kanji 千扇、知末
+- [ ] `first_name_woman_opti.csv:なつえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「螢」は ほたる/けい で え とは読めない。「律」も りつ/のり で つ と読むのは無理がある。外部ソースに用例なし → 提案: remove_kanji 夏螢、奈律江
+- [ ] `first_name_woman_opti.csv:ななえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「菜恵」「菜江」は な+え で なえ にしかならず なな が足りない。「七生」の 生 を え と読む根拠も乏しい。外部ソースに用例なし → 提案: remove_kanji 菜恵、菜江、七生
+- [ ] `first_name_woman_opti.csv:なほみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「真」は ま/しん で み とは読めず、奈保真 は なほま になる。外部ソースに用例なし → 提案: remove_kanji 奈保真
+- [ ] `first_name_woman_opti.csv:ふうか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「遥」は はる/よう で ふう とは読めない（遥香 は はるか）。外部ソースに用例なし → 提案: remove_kanji 遥香
+- [ ] `first_name_woman_opti.csv:ふうこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 「楓映子」は ふう+え+こ で ふうえこ になり、映 が余る。外部ソースに用例なし → 提案: remove_kanji 楓映子
+- [ ] `first_name_woman_opti.csv:まい:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「緋」は ひ/あけ で い とは読めない。外部ソースに用例なし → 提案: remove_kanji 茉緋
+- [ ] `first_name_woman_opti.csv:やすえ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「悠」は ゆう/ひさ/はるか で やす と読む根拠が乏しい。外部ソースに用例なし → 提案: remove_kanji 悠恵
+- [ ] `first_name_woman_opti.csv:ゆうこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「憂佑子」は 憂(ゆう)+佑(ゆう)+子 で ゆうゆうこ になり、字が余る。外部ソースに用例なし → 提案: remove_kanji 憂佑子
+- [ ] `first_name_woman_opti.csv:るい:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 「似」は じ/に で い とは読めない。外部ソースに用例なし → 提案: remove_kanji 瑠似
+- [ ] `last_name_org.csv:しんでん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 新田（推定 64,300 人）の代表的な読みは「にった」。「しんでん」は実在するが少数の読みで、この人数規模の行の読みとしては不適切。ローマ字も nitta に合わせて直す必要がある → 提案: fix_reading にった
+- [ ] `last_name_org.csv:いの:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 飯野の一般的な読みは「いいの」（NDL 212 件・Wikidata 15 件）。「いの」は NDL・Wikidata とも 0 件で、「いい」の長音の脱落と考えられる。ローマ字も ino から iino への修正が必要。 → 提案: fix_reading いいの
+- [ ] `last_name_org.csv:はくちょう:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 姓の白鳥は一般に「しらとり」と読む。「はくちょう」は鳥名の音読みで、姓の読みとしては不自然 → 提案: fix_reading しらとり
+- [ ] `last_name_org.csv:よがわ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 姓の横川は「よこかわ」「よこがわ」と読む。「よがわ」は「こ」の脱落と見られる → 提案: fix_reading よこがわ
+- [ ] `last_name_org.csv:ささぐり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 姓「小栗」（推定 20,900 人）の代表的な読みは「おぐり」（NDL 142 件・Wikidata 22 件）。「ささぐり」は NDL 1 件のみで、この人数規模の読みとして誤り → 提案: fix_reading おぐり
+- [ ] `last_name_org.csv:ささぐり:romaji_reading_mismatch` **romaji_reading_mismatch** (error/high): 読みを「おぐり」に直すのに合わせ、ローマ字も sasaguri から oguri に直す → 提案: fix_romaji oguri
+- [ ] `last_name_org.csv:すえきち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 姓「末吉」の読みは「すえよし」が一般的（姓として NDL 66 件・Wikidata 33 件）。姓「すえきち」は NDL・Wikidata に用例なし（「すえきち」は名としての用例が中心） → 提案: fix_reading すえよし
+- [ ] `last_name_org.csv:すえきち:romaji_reading_mismatch` **romaji_reading_mismatch** (error/medium): 読みを「すえよし」に直すのに合わせ、ローマ字も suekichi から sueyoshi に直す → 提案: fix_romaji sueyoshi
+- [ ] `last_name_org.csv:ふたびん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 二瓶は福島県に多い姓で、読みは「にへい」。「ふたびん」は文字の音訓を機械的に当てた誤読で、この読みの姓は確認できない。 → 提案: fix_reading にへい
+- [ ] `last_name_org.csv:ふたびん:romaji_reading_mismatch` **romaji_reading_mismatch** (error/high): 読みを「にへい」に直すのに合わせ、ローマ字 futabin も nihei に直す。 → 提案: fix_romaji nihei
+- [ ] `last_name_org.csv:とも:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 姓の伴は「ばん」と読むのが大半（推定 17,900 人の多くは「ばん」）。「とも」と読む例もあるが少数で、代表読みとしては不適切。 → 提案: fix_reading ばん
+- [ ] `last_name_org.csv:とい:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 姓の土肥は「どい」と読むのが一般的（土肥原など）。「とい」は濁点が落ちた誤りの可能性が高い。 → 提案: fix_reading どい
+- [ ] `last_name_org.csv:かね:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 一字姓の金は「きん」（朝鮮系を含む）や「こん」と読むのが大半で、「かね」は少数。代表読みとして疑わしい。 → 提案: fix_reading きん
+- [ ] `last_name_org.csv:とうの:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 姓の東野は「ひがしの」と読むのが多数（東野英治郎・東野圭吾など）。「とうの」も実在するが少数で、代表読みとして疑わしい。 → 提案: fix_reading ひがしの
+- [ ] `last_name_org.csv:み:not_a_name` **not_a_name** (error/medium): 1字姓「見（み）」で推定 15,500 人は不自然。NDL・Wikidata に「見|み」の姓の用例なし。逸見・新見などの一部が切り出されたスクレイピング残骸と考えられる → 提案: remove_row 
+- [ ] `last_name_org.csv:えつかわ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 越川の一般的な読みは「こしかわ」（NDL 53 件・Wikidata 17 件）。「えつかわ」は NDL 0 件・Wikidata 1 件で、推定 15,200 人の主読みとしては不適切。読み（とローマ字 koshikawa）の修正が必要 → 提案: fix_reading こしかわ
+- [ ] `last_name_org.csv:さんびん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 三瓶の一般的な読みは「さんぺい」（NDL 37 件・Wikidata 10 件）。「さんびん」は NDL 0 件・Wikidata 1 件で、推定 14,800 人の主読みとしては不適切。読み（とローマ字 sanpei）の修正が必要 → 提案: fix_reading さんぺい
+- [ ] `last_name_org.csv:しゅうぞう:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 宗像の姓としての読みは「むなかた」（NDL 85 件・Wikidata 14 件）。「しゅうぞう」は NDL 0 件・Wikidata 1 件のみで、推定人数の付いた主要姓の読みとして誤り。読みを直す場合ローマ字も munakata への修正が必要 → 提案: fix_reading むなかた
+- [ ] `last_name_org.csv:いしつ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 石津は「いしづ／いしず」と読むのが一般的（NDL は「いしず」82 件、「いしつ」0 件）。清音の「いしつ」は濁点脱落の可能性。読みを直す場合ローマ字も ishizu への修正が必要 → 提案: fix_reading いしず
+- [ ] `last_name_org.csv:どかた:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 土方姓の代表的な読みは「ひじかた」（NDL 114件）。「どかた」はNDL 1件のみで、約1.15万人の推定人数を持つ代表読みとしては誤り。「どかた」は一般名詞（土木作業員）でもある → 提案: fix_reading ひじかた
+- [ ] `last_name_org.csv:あり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 安里姓は沖縄の「あさと」が代表的（NDL 35件、Wikidata 2件）。「あり」はNDL 1件のみで、推定人数約1.12万人の代表読みとしては不自然 → 提案: fix_reading あさと
+- [ ] `last_name_org.csv:たいが:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 大賀姓の代表的な読みは「おおが」（NDL 88件、Wikidata 9件）。「たいが」はNDL 2件・Wikidata 1件のみで、代表読みとしては不適切 → 提案: fix_reading おおが
+- [ ] `last_name_org.csv:さんち:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 山地姓の代表的な読みは「やまじ」（NDL 68件、Wikidata 22件）。「さんち」はNDL 0件・Wikidata 1件で、代表読みとしては不適切。「さんち」は一般名詞（山地）の読みでもある → 提案: fix_reading やまじ
+- [ ] `last_name_org.csv:しんきょ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 新居の姓は「あらい」「にい」が一般的（NDL 典拠であらい 36 件・にい 36 件、しんきょ 0 件）。「しんきょ」は新居の音読みで、約1万人の姓の代表読みとして不適切。ローマ字も arai に直す必要あり → 提案: fix_reading あらい
+- [ ] `last_name_org.csv:しんざん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 深山の姓は「みやま」が一般的（NDL 典拠 84 件・Wikidata 19 件、しんざんは NDL・Wikidata とも 0 件）。「しんざん」は一般語の音読み。ローマ字も miyama に直す必要あり → 提案: fix_reading みやま
+- [ ] `last_name_org.csv:さきやま:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 前山の姓は「まえやま」が一般的（NDL 典拠 50 件・Wikidata 2 件、さきやまは NDL 0 件・Wikidata 1 件）。代表読みとしては まえやま が妥当。ローマ字も maeyama に直す必要あり → 提案: fix_reading まえやま
+- [ ] `last_name_org.csv:へみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 逸見の姓は「へんみ」が一般的（NDL 典拠 98 件、へみは NDL 0 件・Wikidata 4 件）。へみ（横須賀の地名）も実在するが代表読みとしては へんみ が妥当。ローマ字も henmi に直す必要あり → 提案: fix_reading へんみ
+- [ ] `last_name_org.csv:にしおり:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 錦織の姓は「にしこり」「にしごおり」「にしきおり」などが知られ、にしおりは NDL 0 件・Wikidata 1 件と少ない。読み自体は実在するため直し方は決めず疑義のみ → 提案: none 
+- [ ] `last_name_org.csv:さんかく:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 姓「三角」（推定 9,900 人）の代表的な読みは「みすみ」（NDL 42 件・Wikidata 7 件）。「さんかく」は NDL 1 件のみで、この人数規模の読みとして誤り → 提案: fix_reading みすみ
+- [ ] `last_name_org.csv:さんかく:romaji_reading_mismatch` **romaji_reading_mismatch** (error/high): 読みを「みすみ」に直すのに合わせ、ローマ字も sankaku から misumi に直す → 提案: fix_romaji misumi
+- [ ] `last_name_org.csv:こぐろ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/medium): 姓「小黒」（推定 9,800 人）の代表的な読みは「おぐろ」（NDL 52 件・Wikidata 2 件）。「こぐろ」は NDL 1 件のみで少数読み → 提案: fix_reading おぐろ
+- [ ] `last_name_org.csv:こぐろ:romaji_reading_mismatch` **romaji_reading_mismatch** (error/medium): 読みを「おぐろ」に直すのに合わせ、ローマ字も koguro から oguro に直す → 提案: fix_romaji oguro
+- [ ] `last_name_org.csv:せんなみ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 姓「仙波」（推定 9,700 人）の代表的な読みは「せんば」（NDL 60 件）。「せんなみ」は NDL 1 件・Wikidata 1 件のみで、この人数規模の読みとして誤り → 提案: fix_reading せんば
+- [ ] `last_name_org.csv:せんなみ:romaji_reading_mismatch` **romaji_reading_mismatch** (error/high): 読みを「せんば」に直すのに合わせ、ローマ字も sennami から senba に直す → 提案: fix_romaji senba
+- [ ] `last_name_org.csv:しほう:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 姓「四方」（推定 9,600 人）の代表的な読みは「しかた」（NDL 65 件・Wikidata 8 件）、次いで「よも」。「しほう」は NDL 1 件のみで、この人数規模の読みとして誤り → 提案: fix_reading しかた
+- [ ] `last_name_org.csv:しほう:romaji_reading_mismatch` **romaji_reading_mismatch** (error/high): 読みを「しかた」に直すのに合わせ、ローマ字も shihou から shikata に直す → 提案: fix_romaji shikata
+- [ ] `last_name_org.csv:いっこ:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 姓「一戸」（推定 9,600 人）の代表的な読みは「いちのへ」（NDL 52 件・Wikidata 10 件）。「いっこ」は NDL に用例なしで、音読みを当てた誤読と見られる → 提案: fix_reading いちのへ
+- [ ] `last_name_org.csv:いっこ:romaji_reading_mismatch` **romaji_reading_mismatch** (error/high): 読みを「いちのへ」に直すのに合わせ、ローマ字も ikko から ichinohe に直す → 提案: fix_romaji ichinohe
+- [ ] `last_name_org.csv:ぐしかた:kanji_reading_mismatch` **kanji_reading_mismatch** (error/high): 沖縄の姓「具志堅」（推定 9,500 人）の読みは「ぐしけん」（NDL 18 件・Wikidata 5 件）。「ぐしかた」は NDL に用例なし → 提案: fix_reading ぐしけん
+- [ ] `last_name_org.csv:ぐしかた:romaji_reading_mismatch` **romaji_reading_mismatch** (error/high): 読みを「ぐしけん」に直すのに合わせ、ローマ字も gushikata から gushiken に直す → 提案: fix_romaji gushiken
+- [ ] `last_name_org.csv:げんや:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 原野の一般的な読みは「はらの」（NDL 典拠 38 件）。「げんや」は NDL・Wikidata に用例がなく（JMnedict に収録あり）、上位 2,000 姓の代表読みとしては疑わしい。 → 提案: fix_reading はらの
+- [ ] `last_name_org.csv:ふるほん:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 古本 の主な読みは ふるもと（NDL 典拠 16 件）。ふるほん は NDL・Wikidata に用例がなく（JMnedict に収録あり）、上位 2,000 姓の代表読みとしては不自然 → 提案: fix_reading ふるもと
+- [ ] `last_name_org.csv:どうか:kanji_reading_mismatch` **kanji_reading_mismatch** (error/low): 道下 の主な読みは みちした（NDL 典拠 17 件、Wikidata 5 件）。どうか は NDL・Wikidata に用例がなく（JMnedict に収録あり）、上位 2,000 姓の代表読みとしては不自然 → 提案: fix_reading みちした
