@@ -32,8 +32,8 @@ A dataset of Japanese personal names — first names and last names — with hir
 
 ## Features
 
-- **8,508 male** and **3,537 female** first-name readings, each with every known kanji spelling
-- **1,999 last names** with estimated population
+- **8,479 male** and **3,525 female** first-name readings, each with every known kanji spelling
+- **1,998 last names** with estimated population
 - Curated "optimized" subsets of popular names (702 male / 241 female)
 - Romaji in Hepburn romanization
 - Pure Python, no runtime dependencies, Python 3.10+
@@ -129,11 +129,11 @@ The CSV files live in `japanese_personal_name_dataset/dataset/` (UTF-8, LF line 
 
 | File | Contents | Rows |
 | --- | --- | --- |
-| `first_name_man_org.csv` | Male first names | 8,508 |
+| `first_name_man_org.csv` | Male first names | 8,479 |
 | `first_name_man_opti.csv` | Male first names, popular subset | 702 |
-| `first_name_woman_org.csv` | Female first names | 3,537 |
+| `first_name_woman_org.csv` | Female first names | 3,525 |
 | `first_name_woman_opti.csv` | Female first names, popular subset | 241 |
-| `last_name_org.csv` | Last names | 1,999 |
+| `last_name_org.csv` | Last names | 1,998 |
 
 ### First names
 

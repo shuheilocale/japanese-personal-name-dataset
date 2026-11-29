@@ -20,15 +20,15 @@ class TestLoadDataset:
         assert len(woman_names) > 0
 
         # Check expected counts (from README)
-        assert len(man_names) == 8508
-        assert len(woman_names) == 3537
+        assert len(man_names) == 8479
+        assert len(woman_names) == 3525
 
     def test_load_dataset_org(self):
         """Test loading original (full) dataset."""
         man_names, woman_names = load_dataset(kind='org')
 
-        assert len(man_names) == 8508
-        assert len(woman_names) == 3537
+        assert len(man_names) == 8479
+        assert len(woman_names) == 3525
 
     def test_load_dataset_opti(self):
         """Test loading optimized (popular names) dataset."""
@@ -56,7 +56,7 @@ class TestLoadDataset:
         assert len(last_names) > 0
 
         # Check expected count (from README)
-        assert len(last_names) == 1999
+        assert len(last_names) == 1998
 
     def test_load_dataset_invalid_kind(self):
         """Test that invalid kind raises ValueError."""
@@ -223,9 +223,9 @@ class TestAPI:
 
         # Test with include_last_names parameter
         man, woman, last = load_dataset(include_last_names=True)
-        assert len(last) == 1999
+        assert len(last) == 1998
 
         # Test with both parameters
         man, woman, last = load_dataset(kind='opti', include_last_names=True)
         assert len(man) == 702
-        assert len(last) == 1999
+        assert len(last) == 1998

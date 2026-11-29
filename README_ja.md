@@ -32,8 +32,8 @@
 
 ## 特徴
 
-- 男性の名 **8,508 読み**・女性の名 **3,537 読み**。読みごとに知られている漢字表記をすべて収録
-- 推定人数つきの姓 **1,999 種類**
+- 男性の名 **8,479 読み**・女性の名 **3,525 読み**。読みごとに知られている漢字表記をすべて収録
+- 推定人数つきの姓 **1,998 種類**
 - 有名な名前だけを抜粋した「最適化版」（男性 702 / 女性 241）
 - ローマ字はヘボン式
 - 純粋な Python、実行時依存なし、Python 3.10 以上
@@ -123,11 +123,11 @@ CSV は `japanese_personal_name_dataset/dataset/` にあります（UTF-8、改�
 
 | ファイル | 内容 | 行数 |
 | --- | --- | --- |
-| `first_name_man_org.csv` | 男性の名 | 8,508 |
+| `first_name_man_org.csv` | 男性の名 | 8,479 |
 | `first_name_man_opti.csv` | 男性の名（最適化版） | 702 |
-| `first_name_woman_org.csv` | 女性の名 | 3,537 |
+| `first_name_woman_org.csv` | 女性の名 | 3,525 |
 | `first_name_woman_opti.csv` | 女性の名（最適化版） | 241 |
-| `last_name_org.csv` | 姓 | 1,999 |
+| `last_name_org.csv` | 姓 | 1,998 |
 
 ### 名
 
